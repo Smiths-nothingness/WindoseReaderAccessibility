@@ -5,8 +5,9 @@
 ## 1. 交付状态
 
 - 最新严格构建（2026-12-29，Webcam/JINE 命名与密码编辑修订）：**162 项 `ReaderTests` 通过、231 个成员引用可解析、Prism 初始化 NVDA、18 个方法指令数变化符合预期**；构建不改动原主程序集。
+- 公开玩家包 `v2026.12.29-player.1`（`Release v2026.12.29-integrated`）：从公开源码在干净原件副本上重建，`WindoseReader.dll` SHA-256 `80BC1660C029C719A51F35CA26E07BB76B42F99ECEA49444B98AD1801F3CD15B`，`Preview.exe` 生成 `9372D7A4232D7F40FE67C256F8741DD8322030B7523D77219E780EF93E194BC8`。从最终 ZIP 解压到隔离目录，用假游戏目录与临时 `LOCALAPPDATA` 实测两轮安装→卸载，并验证重复安装零写入；每次安装都从原件生成并校验后删除暂存 `.preview`，卸载恢复原件 `2AEAD7CAF7AA003F7C3FE68988FC7BEFD989B29E1BA74F65305BCBE65456901D` 并移除两库。**这是离线构建/文件级隔离验证，未启动游戏本体，不是实机朗读证据。**
 - 构建产物 `WindoseReader.dll`（81,408 字节）；`Deploy.ps1 -Action Verify` 通过。**此最新构建尚未启动游戏或做人耳/实体键盘/剪贴板实测。** 更早几版只完成构建/安装验证，同样未实机；其中两个更早版本已有玩家使用。12-29 只改输入/交流映射与编辑提示，未改游戏状态或存档。
-- `vendor/prism.dll` 为第三方桥接件，未在源码包中重分发。
+- `vendor/prism.dll` 为第三方桥接件，已确认上游为 [ethindp/prism](https://github.com/ethindp/prism)、本体按 **MPL-2.0** 分发；许可原文、NOTICE、上游源码获取方式与固定构建件的来源边界见根目录 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。它不在源码树/源码归档中，但未修改的二进制随公开玩家 Release 整合包分发；不再写“许可未明”或“Release 不含第三方二进制”。
 - **上一构建的历史实机记录**：经模组自己的 Navigator/角色焦点与 Prism/NVDA 真实操作，从原始 Day1 存档玩到正式坏结局 **Ending_Jine / Crossing the line / GAME OVER**；模组自身读出结局屏、Staffroll、致谢，并操作“继续”。这是文本后端证据，不是人耳听感，也不等于 30 天好结局或全成就；不能当作最新构建的实机结果。
 
 ## 2. 包内文件（仅自有源码）
@@ -30,14 +31,14 @@
 | `Target.ps1` / `Deploy.ps1` | 目标路径固定、回滚/安装/Verify 安全流程。 |
 | `README.md` | 用户操作说明与验证命令。 |
 
-本源码包**有意不包含**：反编译的游戏源码/地图数据与游戏 DLL、`vendor/prism.dll`、构建产物、服务器/QQ 桥凭据、聊天日志、游戏存档、测试探针日志。源码包不能作为完整游戏或独立可运行安装包。
+本源码包**有意不包含**：反编译的游戏源码/地图数据与游戏 DLL、`vendor/prism.dll`、构建产物、服务器/QQ 桥凭据、聊天日志、游戏存档、测试探针日志。许可原文与第三方声明是文本，位于根目录 `THIRD-PARTY-NOTICES.md` 和 `licenses/`。源码包不能作为完整游戏或独立可运行安装包；另发的公开玩家 Release 整合包含有编译产物、`prism.dll` 与补丁工具依赖，仍不含游戏程序集。
 
 ## 3. 构建与部署前提
 
 1. 源码必须放回可用的 `windose-a11y` 工作树：`work\windose-reader\`，并保留 `games\windose\02-decide\plan.json`（构建用于核对6个对话框注入目标名称）。
 2. 本机 Steam 原版安装；`Target.ps1` 默认 `D:\Steam\steamapps\common\NEEDY GIRL OVERDOSE`，可用 `WINDOSE_GAME_DIR` 覆盖。
 3. Windows .NET Framework 4.0 x64 `csc.exe`、PowerShell 7、NuGet Mono.Cecil 0.11.6（默认 `%USERPROFILE%\.nuget\packages\mono.cecil\0.11.6\lib\net40`）。
-4. `vendor\prism.dll` 及许可/再分发审查：原归档内固定二进制，本项目没有证明可公开再分发。没有它不能编译/运行实际发声；请从原授权材料取得。
+4. `vendor\prism.dll`：已确认上游与 **MPL-2.0**，公开玩家整合包可在许可声明与许可原文随附的前提下分发该未修改固定件；没有它不能编译/运行实际发声。源码构建者可原样取整合包 `payload\prism.dll` 或从上游取得。详细归属、源码可用性与来源限制见根目录 `THIRD-PARTY-NOTICES.md`，不要再将状态写为“许可未明”或“未证明可再分发”。
 5. 游戏内相关 Unity 模块与本机原版 `Assembly-CSharp.dll` 需为匹配版本。
 
 在项目根 `windose-a11y` 用 PowerShell 7：
@@ -90,4 +91,4 @@ pwsh -NoProfile -File "$p\Build.ps1"
 
 ## 6. 证据与后续入口
 
-原始项目内有 `reports/runtime-e2e-ending-jine-20261228.md`、`reports/evidence-ending-jine-20261228/`（结局快照、accepted 语音日志、MainPanel树）。已外发的 `WindoseReader_AI-Test_20261228-r2` 与 `WindoseReader_Source_AI-Test_20261229` 是本次输入修订前的归档/源码，不含 `TextEditing.cs` 与 Webcam/JINE 最新修改；本仓库 `Release v2026.12.29` 已附编译好的 `WindoseReader.dll` 与源码归档。接手后先读 `docs/task-ledger.md` 与相关模块；下一步玩家实机复测 Webcam/JINE 与密码编辑，再回归本地化、口述、收集三模块，之后处理事件驱动迁移、邮件正文等。
+原始项目内有 `reports/runtime-e2e-ending-jine-20261228.md`、`reports/evidence-ending-jine-20261228/`（结局快照、accepted 语音日志、MainPanel树）。已外发的 `WindoseReader_AI-Test_20261228-r2` 与 `WindoseReader_Source_AI-Test_20261229` 是本次输入修订前的归档/源码，不含 `TextEditing.cs` 与 Webcam/JINE 最新修改；`Release v2026.12.29` 是旧的单独 `WindoseReader.dll` 与源码归档。当前公开的 `Release v2026.12.29-integrated` 提供玩家整合包、同步后的源码归档与 Prism 上游源码快照；整合包含 `prism.dll` 和离线补丁工具依赖，但不含游戏程序集，详见根目录 `THIRD-PARTY-NOTICES.md`。接手后先读 `docs/task-ledger.md` 与相关模块；下一步玩家实机复测 Webcam/JINE 与密码编辑，再回归本地化、口述、收集三模块，之后处理事件驱动迁移、邮件正文等。

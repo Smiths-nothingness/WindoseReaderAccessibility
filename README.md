@@ -1,6 +1,6 @@
 # WindoseReader
 
-**状态：进行中**（已发布 [Release v2026.12.29](../../releases/tag/v2026.12.29)：源码归档与编译好的 `WindoseReader.dll`；Release 构建已通过严格构建与离线验证，Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
+**状态：进行中**（已发布 [Release v2026.12.29-integrated](../../releases/tag/v2026.12.29-integrated)：玩家整合包、更新后的源码归档与 Prism 上游源码快照；源码构建已通过严格构建与离线验证，玩家整合包已通过隔离安装/卸载验证，Webcam/JINE、密码编辑、本地化、结局收集与开播前口述仍待玩家实机复测。此前的 [v2026.12.29](../../releases/tag/v2026.12.29) 是不含第三方桥接件的历史 DLL＋源码发布）。
 
 本仓库是**专门针对 Steam 游戏《主播女孩重度依赖》（NEEDY GIRL OVERDOSE，AppID 1451940）** 的屏幕阅读器辅助补丁 —— 一个 Unity（Mono）游戏的进程内读屏模组：构建时用 Mono.Cecil 改写 `Assembly-CSharp.dll` 的 6 个对话框注入点，安装 `WindoseReader.dll` 与 `prism.dll`，通过 Prism 让 NVDA 朗读当前菜单、设置、对白和选项。
 
@@ -34,7 +34,7 @@
 > - **请务必支持正版：本辅助仅面向已合法取得《主播女孩重度依赖》的玩家。** 请勿传播游戏副本。
 > - 本项目**不保证可用、不保证稳定**。安装前请备份重要数据，并保留 `backups` 目录与恢复收据。
 > - 构建与安装前请确认游戏版本与 `prism.dll` 匹配；出现异常时请停下，不要强行覆盖。
-> - 本仓库源码树不含任何二进制，[Release](../../releases) 附件只提供编译好的 `WindoseReader.dll`；`prism.dll` 需自备，没有它无法编译或发声。
+> - 本仓库源码树不含二进制；[玩家 Release](../../releases/tag/v2026.12.29-integrated) 的整合包提供编译好的 `WindoseReader.dll`、第三方 `prism.dll` 与离线补丁工具，**不含游戏程序集**。自行从源码构建时仍需自备游戏库和 `prism.dll`，没有它无法编译或发声。
 > - 快进会跳过尚未听过的对白；读屏依赖 NVDA，没有真人听感验收。
 
 ---
@@ -60,14 +60,16 @@
 
 ## 安装（仅限正版玩家）
 
-本仓库源码树不含任何二进制；[Releases](../../releases) 提供源码归档与编译好的 `WindoseReader.dll`（不含 `prism.dll` 与游戏程序集），安装仍需按下面的前提自备依赖并执行 `Deploy.ps1`。
+本仓库源码树不含二进制。想直接安装的玩家请下载 [Release v2026.12.29-integrated](../../releases/tag/v2026.12.29-integrated) 的玩家整合包：解压到普通可写目录后双击 `INSTALL.cmd`，安装器会在你合法安装的游戏上调用随包离线工具，从**你本机的原件**生成本机补丁并校验安装，还提供 `UNINSTALL.cmd` 恢复。整合包含自有 `WindoseReader.dll`、上游 Prism 的未修改 `prism.dll`（MPL-2.0）及补丁工具依赖 Mono.Cecil（MIT），**不含游戏程序集**；完整声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+下面的步骤是**从源码构建并部署**的开发路线，不是玩家整合包的安装前提；它仍需按下面的前提自备游戏依赖、`prism.dll` 并执行 `Deploy.ps1`。
 
 前提：
 
 1. 把本仓库作为 `windose-a11y` 项目根使用，源码位于 `work/windose-reader/`，并保留 `games/windose/02-decide/plan.json`（`Build.ps1` 用它核对 6 个对话框注入目标名称）。
 2. 本机装有匹配版本的正版游戏（`Target.ps1` 默认 `D:\Steam\steamapps\common\NEEDY GIRL OVERDOSE`，可用环境变量 `WINDOSE_GAME_DIR` 覆盖）。
 3. Windows .NET Framework 4.0 x64 `csc.exe`、PowerShell 7、NuGet Mono.Cecil 0.11.6；游戏库还需包含 `UnityEngine.IMGUIModule.dll`。
-4. 自备 `work/windose-reader/vendor/prism.dll`（第三方桥接件，因再分发许可未明未随仓库提供）。
+4. 自备 `work/windose-reader/vendor/prism.dll`（第三方桥接件，**MPL-2.0**；源码树不含二进制，可将玩家整合包 `payload/prism.dll` 原样放到该路径，或从上游取得）。许可见[第三方声明](THIRD-PARTY-NOTICES.md)。
 
 在项目根用 PowerShell 7 执行（先正常关闭游戏）：
 
@@ -140,6 +142,8 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 .
 ├─ README.md                    项目说明（本文件）
 ├─ LICENSE                      0BSD 许可全文
+├─ THIRD-PARTY-NOTICES.md       Prism（MPL-2.0）、Mono.Cecil（MIT）与游戏权利声明
+├─ licenses/                    上游 Prism LICENSE / NOTICE / LICENSES 与 Cecil MIT 原文
 ├─ SOURCE_PACKAGE.md            快照说明、文件清单与重建步骤
 ├─ games/windose/02-decide/plan.json   Build.ps1 核对 6 个对话框注入目标
 └─ work/windose-reader/
@@ -203,12 +207,12 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 ## 合规说明
 
 **《主播女孩重度依赖》的游戏程序、美术、音乐、文字与其他内容归相应权利人所有。**
-本仓库只包含模组自有源码、构建/部署脚本与文档，不含游戏程序集、反编译产物、`prism.dll`、日志、存档或个人配置；Release 附件另附编译好的自有 `WindoseReader.dll`。
+本仓库的源码树与源码归档只包含模组自有源码、构建/部署脚本与文档，以及第三方许可原文；不含游戏程序集、反编译产物、二进制、日志、存档或个人配置。这个“源码树不含二进制”的边界不等于 Release 没有第三方组件：玩家整合包另含编译好的自有 `WindoseReader.dll`、未修改的第三方 `prism.dll` 和补丁工具依赖，并逐项声明许可。
 
-- 构建与安装会生成 `out/`、`backup/`、`reports/` 等本地文件；不要把 `backups`、游戏目录、存档、截图或含对白的日志上传到仓库或问题附件。
-- `prism.dll` 是第三方桥接件，未随仓库分发；其再分发条件请以原授权材料为准。
+- 从源码构建与部署会生成 `out/`、`backup/`、`reports/` 等本地文件；玩家整合包在你的游戏目录内只写 `WindoseReader.dll`、`prism.dll` 与由原件生成本机补丁的 `Assembly-CSharp.dll`，备份和状态在 `%LOCALAPPDATA%\WindoseReader\PlayerPackage`。不要把备份、游戏目录、本机生成的补丁、存档、截图或含对白的日志上传到仓库或问题附件。
+- `prism.dll` 是第三方桥接件，按 **MPL-2.0** 分发；在玩家整合包中作为独立文件原样提供，本项目自有部分的 0BSD 不适用于它。来源、二进制哈希、附随的 `LICENSE`／`NOTICE` 与上游源码获取方式见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。`Mono.Cecil.dll`、`Mono.Cecil.Rocks.dll` 仅作为随包离线补丁工具的依赖，按 MIT 分发。
 - **再次请求：请购买正版。**
-- `SOURCE_PACKAGE.md` 与 `work/windose-reader/HANDOFF.md` 已按当前仓库状态同步（不再列出哈希校验与 `SHA256SUMS.txt`）；授权与使用条件以本 README 与 [LICENSE](LICENSE) 为准。
+- `SOURCE_PACKAGE.md` 与 `work/windose-reader/HANDOFF.md` 已按当前仓库状态同步（源码构建脚本不做哈希校验；包内 `SHA256SUMS.txt` 仅用于玩家核对 Release 解压件）；授权与使用条件以本 README、[LICENSE](LICENSE) 与[第三方声明](THIRD-PARTY-NOTICES.md)为准。
 
 ---
 
@@ -216,25 +220,35 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 
 本项目自有部分（自有源码、文档与脚本）采用 **0BSD（Zero-Clause BSD）** 许可，全文见 [LICENSE](LICENSE)：可以为任何目的使用、复制、修改和分发，无需署名，也无需保留版权声明。
 
-以下内容**不在**本项目许可范围内，版权归各自权利人：
+以下内容**不在**本项目 0BSD 许可范围内，版权归各自权利人：
 
 - 游戏原作内容与游戏程序集（本仓库不含）。
-- `vendor/prism.dll`（第三方桥接件，未随仓库分发）。
+- Prism 及随包的 `prism.dll`（第三方桥接件，按 MPL-2.0 分发；其 NOTICE 所列组件保留各自许可）。
+- Mono.Cecil（随玩家整合包作补丁工具依赖，按 MIT 分发）。
 - 原始包中的第三方模板或参考材料（如有）。
 
 ### 发布包里的第三方组件
 
-本仓库与 Release 附件不包含第三方二进制：Release 只附带源码归档与编译好的 `WindoseReader.dll`（自有代码，0BSD）；游戏与 Unity 运行时由玩家的游戏安装提供；NVDA 与 PowerShell 7 由玩家自行准备。
+**源码树与源码归档**不含二进制。公开的**玩家整合包**（Release 资产 `WindoseReader_v2026.12.29_PlayerPackage.zip`）包含：
+
+| 组件 | 发布形式 | 许可 |
+|---|---|---|
+| `payload/WindoseReader.dll`、`payload/Preview.exe` | 本项目代码编译的自有二进制 | 0BSD |
+| `payload/prism.dll` | 原始归档提供的未修改第三方屏幕阅读器桥接件 | MPL-2.0；上游 NOTICE 另列随附组件 |
+| `payload/Mono.Cecil.dll`、`payload/Mono.Cecil.Rocks.dll` | NuGet Mono.Cecil 0.11.6 原样依赖，仅供本机补丁工具使用 | MIT |
+
+整合包**不含游戏程序集或预先制作的补丁**。安装器调用 `Preview.exe`，只在玩家本机从合法安装的原件生成暂时补丁、核验后写入并删除暂存件；游戏、Unity 运行时、NVDA 与 PowerShell 由玩家环境提供。第三方的完整许可原文、上游源码快照及来源限制见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。不要将历史 `v2026.12.29` 发布中“不含任何第三方二进制”的旧说明套用到 `v2026.12.29-integrated`。
 
 ### 一条容易记反的事
 
 **使用 NVDA 朗读，不等于本仓库带有 NVDA 的 DLL 或语音库。** 文本通过 `prism.dll` 桥接交给读屏后端。
 
-### LGPL 组件怎么合规
+### 与第三方许可的关系
 
-本仓库没有附带任何加载器或语音动态库；`prism.dll` 属第三方桥接件，未随仓库分发。请不要将其他项目的二进制、分发条件或许可结论直接套用到本仓库。
+`prism.dll` 是独立的 MPL-2.0 文件，`Mono.Cecil.dll`／`Mono.Cecil.Rocks.dll` 是独立的 MIT 文件；本项目自有代码仍按 0BSD 提供。MPL-2.0 的源码提供要求、上游 NOTICE 对 `simdutf`、Moderncom、`concurrentqueue`、`fmt`、Highway、NVGT 等组件的许可说明，以及固定构建件的来源边界，均记录在 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 与 `licenses/`。请不要将其他项目的二进制、分发条件或许可结论直接套用到本仓库。
 
 ### 我们不分发的东西
 
 - 游戏本体、游戏程序集、反编译源码、剧本表、图片、配音和音乐文件。
-- 第三方二进制（含 `prism.dll`）、构建产物、运行日志、截图、存档、凭据与个人配置。
+- 源码树与源码归档中的第三方二进制（含 `prism.dll`）、Cecil、构建产物；玩家 Release 整合包按上表明确列出的第三方组件除外。
+- 游戏程序集、本机生成的补丁、运行日志、截图、存档、凭据与个人配置；这些也绝不作为 Release 附件。
