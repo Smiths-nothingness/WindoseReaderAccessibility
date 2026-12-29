@@ -1,15 +1,13 @@
 # WindoseReader 交接说明
 
-更新：2026-12-29（Asia/Shanghai）；对象：Steam Windows《NEEDY GIRL OVERDOSE》内部测试读屏模组。非正式发行版，请勿公开传播。
+更新：2026-12-29（Asia/Shanghai）；对象：Steam Windows《NEEDY GIRL OVERDOSE》读屏模组。非正式发行版。
 
 ## 1. 交付状态
 
-- 最新严格构建（2026-12-29 10:04，Webcam/JINE 命名与密码编辑修订）：**162 项 `ReaderTests` 通过、231 个成员引用可解析、Prism 初始化 NVDA、18 个方法指令数变化符合预期、原主程序集哈希未变**。
-- 已安装 `WindoseReader.dll`（81,408 字节）SHA-256：`5BA414742E86CD00A72AE9908BC306BF804765DE4F251487C602B3836A4116CE`；`Deploy.ps1 -Action Verify` 通过。**此最新构建尚未启动游戏或做人耳/实体键盘/剪贴板实测。** 18:42 的 `D20119AC…046852` 带入本地化、收集与口述初版；19:19 的 `25890C5D…25929AD4` 微调口述文案；两者同样未实机。更早 `73ABEB3E…D076CC` 与 `90A6B006…B3D7E70` 已有玩家使用。12-29 只改以下输入/交流映射与编辑提示，未改游戏状态或存档。
-- 对应补丁 `Assembly-CSharp.dll` SHA-256：`9372D7A4232D7F40FE67C256F8741DD8322030B7523D77219E780EF93E194BC8`。
-- 干净原件 SHA-256：`2AEAD7CAF7AA003F7C3FE68988FC7BEFD989B29E1BA74F65305BCBE65456901D`。
-- `vendor/prism.dll` SHA-256：`6D6675346D69670EE96320937248FC4E3845632E4C1A01374DC93BC49BDFA2B3`（第三方桥接件，未在源码包中重分发）。
-- **上一构建的历史实机记录**（`318CFB38ABD86483058CC5C9971F2E542B0E2A63A82F44C31341BC68222B276C`）：经模组自己的 Navigator/角色焦点与 Prism/NVDA 真实操作，从原始 Day1 存档玩到正式坏结局 **Ending_Jine / Crossing the line / GAME OVER**；模组自身读出结局屏、Staffroll、致谢，并操作“继续”。这是文本后端证据，不是人耳听感，也不等于 30 天好结局或全成就；不能当作最新构建的实机结果。
+- 最新严格构建（2026-12-29，Webcam/JINE 命名与密码编辑修订）：**162 项 `ReaderTests` 通过、231 个成员引用可解析、Prism 初始化 NVDA、18 个方法指令数变化符合预期**；构建不改动原主程序集。
+- 构建产物 `WindoseReader.dll`（81,408 字节）；`Deploy.ps1 -Action Verify` 通过。**此最新构建尚未启动游戏或做人耳/实体键盘/剪贴板实测。** 更早几版只完成构建/安装验证，同样未实机；其中两个更早版本已有玩家使用。12-29 只改输入/交流映射与编辑提示，未改游戏状态或存档。
+- `vendor/prism.dll` 为第三方桥接件，未在源码包中重分发。
+- **上一构建的历史实机记录**：经模组自己的 Navigator/角色焦点与 Prism/NVDA 真实操作，从原始 Day1 存档玩到正式坏结局 **Ending_Jine / Crossing the line / GAME OVER**；模组自身读出结局屏、Staffroll、致谢，并操作“继续”。这是文本后端证据，不是人耳听感，也不等于 30 天好结局或全成就；不能当作最新构建的实机结果。
 
 ## 2. 包内文件（仅自有源码）
 
@@ -29,7 +27,7 @@
 | `Preview.cs` | 离线 Cecil 引用检查并生成 `out\ngo-prism\Assembly-CSharp.dll.preview`；不直接写游戏目录。 |
 | `Map.cs` | 辅助只读元数据地图工具，不编入主 DLL；非游玩必需。 |
 | `Build.ps1` | 调用 Windows .NET Framework csc、ReaderTests、Preview 的严格构建入口。 |
-| `Target.ps1` / `Deploy.ps1` | 目标路径与哈希固定、回滚/安装/Verify 安全流程。 |
+| `Target.ps1` / `Deploy.ps1` | 目标路径固定、回滚/安装/Verify 安全流程。 |
 | `README.md` | 用户操作说明与验证命令。 |
 
 本源码包**有意不包含**：反编译的游戏源码/地图数据与游戏 DLL、`vendor/prism.dll`、构建产物、服务器/QQ 桥凭据、聊天日志、游戏存档、测试探针日志。源码包不能作为完整游戏或独立可运行安装包。
@@ -40,7 +38,7 @@
 2. 本机 Steam 原版安装；`Target.ps1` 默认 `D:\Steam\steamapps\common\NEEDY GIRL OVERDOSE`，可用 `WINDOSE_GAME_DIR` 覆盖。
 3. Windows .NET Framework 4.0 x64 `csc.exe`、PowerShell 7、NuGet Mono.Cecil 0.11.6（默认 `%USERPROFILE%\.nuget\packages\mono.cecil\0.11.6\lib\net40`）。
 4. `vendor\prism.dll` 及许可/再分发审查：原归档内固定二进制，本项目没有证明可公开再分发。没有它不能编译/运行实际发声；请从原授权材料取得。
-5. 游戏内相关 Unity 模块与本机原版 `Assembly-CSharp.dll` 均需匹配固定哈希。
+5. 游戏内相关 Unity 模块与本机原版 `Assembly-CSharp.dll` 需为匹配版本。
 
 在项目根 `windose-a11y` 用 PowerShell 7：
 
@@ -52,7 +50,7 @@ pwsh -NoProfile -File "$p\Build.ps1"
 & "$p\Deploy.ps1" -Action Verify
 ```
 
-`Build.ps1` 写出 `out\ngo-prism\WindoseReader.dll`、`Assembly-CSharp.dll.preview`、`build.json` 等。`Preview.exe` 检查游戏运行库引用/注入形状；若改写运行时调用须确保裁剪后的 mscorlib/Unity 模块确实有该成员。不要直接替换游戏 DLL 或存档；`Deploy.ps1` 负责备份、哈希验证、事务和回滚。
+`Build.ps1` 写出 `out\ngo-prism\WindoseReader.dll`、`Assembly-CSharp.dll.preview`、`build.json` 等。`Preview.exe` 检查游戏运行库引用/注入形状；若改写运行时调用须确保裁剪后的 mscorlib/Unity 模块确实有该成员。不要直接替换游戏 DLL 或存档；`Deploy.ps1` 负责备份、安装、回滚与运行状态核对。
 
 ## 4. 最新版变化与既有能力
 
@@ -83,7 +81,7 @@ pwsh -NoProfile -File "$p\Build.ps1"
 
 **未验证/已知缺口**
 
-- 最新修订 `5BA41474…6A4116CE` 尚无实机运行证据；Webcam“摸摸糖糖”是否替换原“按钮1”并实际触发摸头、JINE“发送消息”是否与它区分、真实键盘的光标/选区/全选/复制/剪切/粘贴播报与系统剪贴板往返、IME 组合均待复测。此前未完成的本/中切换、四段口述时点音质、收集页30项与开箱标题也仍待复测。`73ABEB3E…D076CC` 已被玩家深度游玩到 Day10，`90A6B006…B3D7E70` 后观察到游戏继续运行并写入新进度，但未有新的逐项听感反馈。
+- 最新修订尚无实机运行证据；Webcam“摸摸糖糖”是否替换原“按钮1”并实际触发摸头、JINE“发送消息”是否与它区分、真实键盘的光标/选区/全选/复制/剪切/粘贴播报与系统剪贴板往返、IME 组合均待复测。此前未完成的本/中切换、四段口述时点音质、收集页30项与开箱标题也仍待复测。更早版本已有玩家深度游玩到 Day10，后续版本也观察到游戏继续运行并写入新进度，但未有新的逐项听感反馈。
 - 尚未迁移新版 Framework 的其他架构约束：`Navigator.LateUpdate` 仍逐帧读输入/字幕并约每 0.2 秒扫描界面，Prism 失败仍有 3 秒重试；不是事件驱动、无轮询架构。只读记录在 `docs/modules/reader-voice.md`，不能声称全面合规。
 - 只有后端接受，没有真人听感/语速/打断验收；没有验证其他读屏器。
 - “通关”是坏结局 Crossing the line；没有通关30天好结局或全收集。`ChooseZip/BiosToLoad` 的专用适配已构建安装，但未实机复测。
@@ -92,4 +90,4 @@ pwsh -NoProfile -File "$p\Build.ps1"
 
 ## 6. 证据与后续入口
 
-原始项目内有 `reports/runtime-e2e-ending-jine-20261228.md`、`reports/evidence-ending-jine-20261228/`（结局快照、accepted 语音日志、MainPanel树）。已外发的 `WindoseReader_AI-Test_20261228-r2` 与 `WindoseReader_Source_AI-Test_20261229` 是本次输入修订前的归档/源码，不含 `TextEditing.cs` 与 Webcam/JINE 最新修改；本轮未重新打包或外发。接手后先读 `docs/task-ledger.md` 与相关模块；下一步玩家实机复测 Webcam/JINE 与密码编辑，再回归本地化、口述、收集三模块，之后处理事件驱动迁移、邮件正文等。
+原始项目内有 `reports/runtime-e2e-ending-jine-20261228.md`、`reports/evidence-ending-jine-20261228/`（结局快照、accepted 语音日志、MainPanel树）。已外发的 `WindoseReader_AI-Test_20261228-r2` 与 `WindoseReader_Source_AI-Test_20261229` 是本次输入修订前的归档/源码，不含 `TextEditing.cs` 与 Webcam/JINE 最新修改；本仓库 `Release v2026.12.29` 已附编译好的 `WindoseReader.dll` 与源码归档。接手后先读 `docs/task-ledger.md` 与相关模块；下一步玩家实机复测 Webcam/JINE 与密码编辑，再回归本地化、口述、收集三模块，之后处理事件驱动迁移、邮件正文等。

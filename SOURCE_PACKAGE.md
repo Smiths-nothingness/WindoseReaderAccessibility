@@ -1,8 +1,8 @@
 # WindoseReader 源码快照（2026-12-29，输入修订）
 
-**AI Message｜内部测试源码，请勿公开转载或上传。**
+本文件为 2026-12-29 源码快照的说明。
 
-本快照由 `windose-a11y/work/windose-reader` 于 2026-12-29 上午更新，包含当前最新自有源码：在 r2 本地化/口述/结局收集基础上，加入 Webcam/JINE 按钮语义、密码输入框原生编辑反馈与剪贴板修复。对应开发机已安装的 `WindoseReader.dll` 为 81,408 字节，SHA-256 `5BA414742E86CD00A72AE9908BC306BF804765DE4F251487C602B3836A4116CE`。目录按 `windose-a11y` 项目根的相对位置摆放，可直接作为项目根使用；另附构建支持 `games/windose/02-decide/plan.json`。
+本快照由 `windose-a11y/work/windose-reader` 于 2026-12-29 上午更新，包含当前最新自有源码：在 r2 本地化/口述/结局收集基础上，加入 Webcam/JINE 按钮语义、密码输入框原生编辑反馈与剪贴板修复。对应构建产物 `WindoseReader.dll` 为 81,408 字节。目录按 `windose-a11y` 项目根的相对位置摆放，可直接作为项目根使用；另附构建支持 `games/windose/02-decide/plan.json`。
 
 ## 源码清单
 
@@ -28,7 +28,7 @@
 ### 维护与构建脚本/说明
 
 - `Build.ps1`：调用 .NET Framework 4.0 x64 `csc.exe`、`ReaderTests.exe`、`Preview.exe` 的严格构建入口。
-- `Deploy.ps1`、`Target.ps1`：固定游戏路径/哈希、备份、回滚、安装与 Verify；不会修改存档。
+- `Deploy.ps1`、`Target.ps1`：固定游戏路径、备份、回滚、安装与 Verify；不会修改存档。
 - `HANDOFF.md`：当前交付状态、文件职责、构建前提、已修复项与未验证边界。
 - `README.md`：玩家按键与维护命令，包含 Webcam 与密码编辑说明。
 - `.gitignore`：仓库忽略项。
@@ -45,17 +45,14 @@
 
 1. 将本仓库克隆到一个普通目录，把它作为 `windose-a11y` 项目根，源码位于 `work/windose-reader`。
 2. 自备原版游戏匹配文件、Windows .NET Framework 4.0 x64、PowerShell 7、NuGet Mono.Cecil 0.11.6。
-3. 自备 `work/windose-reader/vendor/prism.dll`（因第三方再分发许可未明，**本仓库不包含任何二进制**）。从已有合法材料取得；`Target.ps1` 会校验固定 SHA-256。
+3. 自备 `work/windose-reader/vendor/prism.dll`（因第三方再分发许可未明，**本仓库不包含任何二进制**）。从已有合法材料取得。
 4. 在项目根用 PowerShell 7 运行 `Build.ps1`，先确认测试通过，再按 `HANDOFF.md` 验证与使用 `Deploy.ps1`。`Deploy.ps1` 只应用于匹配的本机游戏安装，不建议为阅读源码而安装。
 
 本快照没有附带 `out/`、`backup/`、`vendor/`、`tmp/`、`decompiled/`、`code-map/`、游戏程序集或任何密钥/日志。仅凭本仓库可阅读和比较全部自有代码，但不能单独得到可运行游戏，也不能替代未授权的第三方组件或游戏程序集。
 
 ## 完整性核对
 
-- 最新严格离线构建：**162 项自动断言、231 个成员引用、Prism/NVDA 初始化、18 个预期指令变化、原主程序集哈希未变**；开发机安装后 `Verify` 通过。
+- 最新严格离线构建：**162 项自动断言、231 个成员引用、Prism/NVDA 初始化、18 个预期指令变化**；构建不改动原主程序集。
 - 本地化静态审计：zh/en 190/190 键、无重复、键集一致；169 个固定 `Loc.T` 调用键均可命中；除 `Loc.cs`、测试外没有非 ASCII 产品字符串字面量。
-- `SHA256SUMS.txt` 列出除自身及仓库根 `README.md` 外每个 tracked 文件的 SHA-256，共 23 项；可用根 README 的脚本复核。
-- 快照源码对应 2026-12-29 10:04 最新修订及 10:07 更新的 `README.md`/`HANDOFF.md`；未包含之后任何运行期实测结论。
+- 快照源码对应 2026-12-29 最新修订；未包含之后任何运行期实测结论。
 - 本轮**未启动游戏**，未做真人听感、实体键盘逐键/输入法、真实系统剪贴板复制粘贴往返、Webcam/JINE 点按复测；所有新功能仍待实机验收。此前已外发的 `AI-Test-20261228-r2` 测试包与较早源码包不含本次输入修订。
-
-**AI Message｜源码仅供约定对象内部评审与协作。**

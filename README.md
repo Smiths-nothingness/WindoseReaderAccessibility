@@ -208,7 +208,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 - 构建与安装会生成 `out/`、`backup/`、`reports/` 等本地文件；不要把 `backups`、游戏目录、存档、截图或含对白的日志上传到仓库或问题附件。
 - `prism.dll` 是第三方桥接件，未随仓库分发；其再分发条件请以原授权材料为准。
 - **再次请求：请购买正版。**
-- `SOURCE_PACKAGE.md` 与 `work/windose-reader/HANDOFF.md` 为保留原始快照原文未改，其中「内部测试源码」「请勿公开」及旧哈希校验描述是交付当时的语境；本仓库公开后，授权与使用条件以本 README 与 [LICENSE](LICENSE) 为准。构建与部署脚本已不再做哈希校验，`SHA256SUMS.txt` 已移除。
+- `SOURCE_PACKAGE.md` 与 `work/windose-reader/HANDOFF.md` 已按当前仓库状态同步（不再列出哈希校验与 `SHA256SUMS.txt`）；授权与使用条件以本 README 与 [LICENSE](LICENSE) 为准。
 
 ---
 
