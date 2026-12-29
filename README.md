@@ -1,6 +1,6 @@
 # WindoseReader
 
-**状态：进行中**（v2026.12.29 输入修订发布候选；严格构建、安装与 Verify 通过，Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
+**状态：进行中**（Release 构建 `F4BB0881…A42C8` 已通过严格构建与离线验证；Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
 
 本仓库是**专门针对 Steam 游戏《主播女孩重度依赖》（NEEDY GIRL OVERDOSE，AppID 1451940）** 的屏幕阅读器辅助补丁 —— 一个 Unity（Mono）游戏的进程内读屏模组：构建时用 Mono.Cecil 改写 `Assembly-CSharp.dll` 的 6 个对话框注入点，安装 `WindoseReader.dll` 与 `prism.dll`，通过 Prism 让 NVDA 朗读当前菜单、设置、对白和选项。
 
@@ -112,7 +112,7 @@ pwsh -NoProfile -File "$p\Build.ps1"
 ## 已知问题 / 注意事项
 
 - **游戏更新后可能失效**。本版只接受核对过哈希的游戏程序集与相关文件。
-- 最新构建 `5BA41474…4116CE`（81,408 字节，2026-12-29 10:04）只完成严格构建、安装与 Verify，**尚无实机运行证据**；Webcam 点按、JINE 发送、密码编辑与实体键盘/输入法/系统剪贴板往返、本地化切换、四段变身口述、结局收集页均待玩家复测。
+- 最新构建 `F4BB0881…A42C8`（81,408 字节，Release 优化构建，2026-12-29）只完成严格构建与离线验证，**尚无实机运行证据**；Webcam 点按、JINE 发送、密码编辑与实体键盘/输入法/系统剪贴板往返、本地化切换、四段变身口述、结局收集页均待玩家复测。
 - 密码框内容仍明文播报；复制/剪切后明文会留在系统剪贴板直到被覆盖。没有新增撤销/重做或自动清空剪贴板。
 - 只有读屏后端接受请求的记录，没有真人听感、语速或打断验收；也没有验证 NVDA 以外的读屏器。
 - 尚未迁移到事件驱动、无轮询架构（仍有逐帧输入读取、约 0.2 秒界面扫描与 3 秒重试）。
@@ -132,7 +132,7 @@ pwsh -NoProfile -File "$p\Build.ps1"
 pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 ```
 
-`Build.ps1` 会校验游戏程序集、`prism.dll` 与 6 个对话框注入目标，调用 .NET Framework 4.0 x64 `csc.exe` 编译 `WindoseReader.dll`、`ReaderTests.exe`、`Preview.exe`，先跑断言，再由 `Preview.exe` 做离线引用检查并生成 `out\go-prism\Assembly-CSharp.dll.preview` 与 `build.json`。**不会安装或启动游戏，也不会改动游戏目录。**
+`Build.ps1` 会校验游戏程序集、`prism.dll` 与 6 个对话框注入目标，调用 .NET Framework 4.0 x64 `csc.exe`（`/optimize+`，Release 优化构建）编译 `WindoseReader.dll`、`ReaderTests.exe`、`Preview.exe`，先跑断言，再由 `Preview.exe` 做离线引用检查并生成 `out\ngo-prism\Assembly-CSharp.dll.preview` 与 `build.json`。**不会安装或启动游戏，也不会改动游戏目录。**
 
 ### 目录结构
 
