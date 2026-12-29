@@ -36,7 +36,7 @@
 
 这是游戏内的读屏焦点，不等同于鼠标位置或 Windows 焦点。自绘画面、无文字按钮、特殊剧情及小游戏不保证全部支持。不提供快捷覆盖或删除存档功能。
 
-2026-12-28 的朗读收敛版 `73ABEB3E…D076CC` 与后续输入/题材修订 `90A6B006…B3D7E70` 已由玩家使用；`D20119AC…046852` 增加本地化、结局收集与变身口述，`25890C5D…25929AD4` 微调口述文案。最新 `5BA414742E86CD00A72AE9908BC306BF804765DE4F251487C602B3836A4116CE`（2026-12-29 10:04，81,408 字节）修 Webcam“按钮1”、明确 JINE 发送语义，并新增密码编辑反馈与剪贴板修复；开发机已安装并 Verify，未做实体键盘/剪贴板/人耳实机测试，未重打包或外发。事件驱动、无轮询语音队列等其余 Framework 架构迁移尚未完成。模块入口：[朗读](../../docs/modules/reader-voice.md)、[输入与题材](../../docs/modules/input-controls.md)、[本地化](../../docs/modules/localization.md)、[口述](../../docs/modules/audio-description-bank.md)、[结局收集](../../docs/modules/ending-collection.md)。
+2026-12-28 的朗读收敛版与后续输入/题材修订已由玩家使用；之后的本地化、结局收集与变身口述版本，口述文案微调版本，以及最新输入修订版（2026-12-29，81,408 字节，修 Webcam“按钮1”、明确 JINE 发送语义，并新增密码编辑反馈与剪贴板修复）只完成严格构建与离线验证，未做实体键盘/剪贴板/人耳实机测试。事件驱动、无轮询语音队列等其余 Framework 架构迁移尚未完成。模块入口：[朗读](../../docs/modules/reader-voice.md)、[输入与题材](../../docs/modules/input-controls.md)、[本地化](../../docs/modules/localization.md)、[口述](../../docs/modules/audio-description-bank.md)、[结局收集](../../docs/modules/ending-collection.md)。
 
 ## 验证及维护
 
@@ -51,7 +51,7 @@ $p = '.\work\windose-reader'
 
 `WindoseReader.status` 只覆盖写入后端名、界面类别、位置和是否移动过焦点等固定状态，不保存消息、控件文字或按键内容。
 
-需要卸载或重建时，先正常关闭游戏。已安装旧版要迭代时，先 `Rollback` 恢复干净原件，再 `Build`、`Install`、`Verify`；直接构建会因安装目录不是原始程序集而按设计拒绝。逐条运行，失败就停止：
+需要卸载或重建时，先正常关闭游戏。已安装旧版要迭代时，先 `Rollback` 恢复干净原件，再 `Build`、`Install`、`Verify`。逐条运行，失败就停止：
 
 ```powershell
 & "$p\Deploy.ps1" -Action Rollback
@@ -60,4 +60,4 @@ pwsh -NoProfile -File "$p\Build.ps1"
 & "$p\Deploy.ps1" -Action Verify
 ```
 
-只使用 `Target.ps1` 固定的新包、原件哈希和 64 位 Prism。构建目录 `work\windose-reader\out\ngo-prism`、备份 `backup\ngo-prism\Assembly-CSharp.dll.original`、安装记录 `reports\ngo-prism-install.json` 均相对项目根 `windose-a11y`。不得复用其他包的备份。不要手工替换游戏库、修改引擎或存档。反编译真源与代码索引见 [docs/decompiled-code-map.md](../../docs/decompiled-code-map.md)。
+只使用 `Target.ps1` 固定的新包路径和 64 位 Prism。构建目录 `work\windose-reader\out\ngo-prism`、备份 `backup\ngo-prism\Assembly-CSharp.dll.original`、安装记录 `reports\ngo-prism-install.json` 均相对项目根 `windose-a11y`。不得复用其他包的备份。不要手工替换游戏库、修改引擎或存档。反编译真源与代码索引见 [docs/decompiled-code-map.md](../../docs/decompiled-code-map.md)。
