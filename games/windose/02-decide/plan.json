@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "gameSlug": "windose",
+  "route": "automatic_with_confirmation",
+  "target": {
+    "gamePath": "[GAME_DIR]",
+    "engine": "unity_mono",
+    "engineVersion": "2022.3.22f1",
+    "bitness": 64
+  },
+  "confidence": 0.758,
+  "patchPoints": [
+    {
+      "id": "hook-001",
+      "kind": "hook",
+      "target": "Assembly-CSharp.dll!/ngov3.sayonalastDialog:OnLanguageChanged",
+      "candidateId": "tc-001",
+      "confidence": 0.8,
+      "description": "\u8BFB\u53D6 ngov3.sayonalastDialog::OnLanguageChanged\uFF1A\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\uFF08_notionText\uFF09\uFF1A\u65B9\u6CD5\u6CA1\u6709 string \u5F62\u53C2\uFF0C\u751F\u6210\u5668\u4F1A\u6309\u5B9E\u4F8B\u5B57\u6BB5\u515C\u5E95\u6717\u8BFB\u3002\u5B8C\u6574\u7B7E\u540D\uFF08Cecil\uFF09\uFF1A[Assembly-CSharp.dll] System.Void ngov3.sayonalastDialog::OnLanguageChanged()\u3002\u4F9D\u636E\uFF1A\u5019\u9009 tc-001 \u9759\u6001\u5F97\u5206 85\uFF0Cmedium\uFF1B\u4E0D\u542B\u53F0\u8BCD\u539F\u6587\u3002Hook \u76EE\u6807\u7701\u7565\u53C2\u6570\u7C7B\u578B\u4EE5\u517C\u5BB9\u751F\u6210\u5668\u767D\u540D\u5355\uFF1B\u751F\u6210\u5668\u4F1A\u628A\u4E0A\u9762\u7684\u5F62\u53C2\u7C7B\u578B\u4EA4\u7ED9\u8FD0\u884C\u671F MethodResolver \u6311\u552F\u4E00\u91CD\u8F7D\uFF080.2.83\uFF09\u3002 \u7C7B\u578B\u6587\u672C\u5B57\u6BB5\uFF1A_notionText\u3002",
+      "isPrimary": false,
+      "signature": "System.Void ngov3.sayonalastDialog::OnLanguageChanged()"
+    },
+    {
+      "id": "hook-002",
+      "kind": "hook",
+      "target": "Assembly-CSharp.dll!/ngov3.HakkyoDialog:OnLanguageChanged",
+      "candidateId": "tc-002",
+      "confidence": 0.75,
+      "description": "\u8BFB\u53D6 ngov3.HakkyoDialog::OnLanguageChanged\uFF1A\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\uFF08_notionText\uFF09\uFF1A\u65B9\u6CD5\u6CA1\u6709 string \u5F62\u53C2\uFF0C\u751F\u6210\u5668\u4F1A\u6309\u5B9E\u4F8B\u5B57\u6BB5\u515C\u5E95\u6717\u8BFB\u3002\u5B8C\u6574\u7B7E\u540D\uFF08Cecil\uFF09\uFF1A[Assembly-CSharp.dll] System.Void ngov3.HakkyoDialog::OnLanguageChanged()\u3002\u4F9D\u636E\uFF1A\u5019\u9009 tc-002 \u9759\u6001\u5F97\u5206 75\uFF0Cmedium\uFF1B\u4E0D\u542B\u53F0\u8BCD\u539F\u6587\u3002Hook \u76EE\u6807\u7701\u7565\u53C2\u6570\u7C7B\u578B\u4EE5\u517C\u5BB9\u751F\u6210\u5668\u767D\u540D\u5355\uFF1B\u751F\u6210\u5668\u4F1A\u628A\u4E0A\u9762\u7684\u5F62\u53C2\u7C7B\u578B\u4EA4\u7ED9\u8FD0\u884C\u671F MethodResolver \u6311\u552F\u4E00\u91CD\u8F7D\uFF080.2.83\uFF09\u3002 \u7C7B\u578B\u6587\u672C\u5B57\u6BB5\uFF1A_notionText\u3002",
+      "isPrimary": false,
+      "signature": "System.Void ngov3.HakkyoDialog::OnLanguageChanged()"
+    },
+    {
+      "id": "hook-003",
+      "kind": "hook",
+      "target": "Assembly-CSharp.dll!/ngov3.RebootDialog:OnLanguageChanged",
+      "candidateId": "tc-003",
+      "confidence": 0.75,
+      "description": "\u8BFB\u53D6 ngov3.RebootDialog::OnLanguageChanged\uFF1A\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\uFF08_notionText\uFF09\uFF1A\u65B9\u6CD5\u6CA1\u6709 string \u5F62\u53C2\uFF0C\u751F\u6210\u5668\u4F1A\u6309\u5B9E\u4F8B\u5B57\u6BB5\u515C\u5E95\u6717\u8BFB\u3002\u5B8C\u6574\u7B7E\u540D\uFF08Cecil\uFF09\uFF1A[Assembly-CSharp.dll] System.Void ngov3.RebootDialog::OnLanguageChanged()\u3002\u4F9D\u636E\uFF1A\u5019\u9009 tc-003 \u9759\u6001\u5F97\u5206 75\uFF0Cmedium\uFF1B\u4E0D\u542B\u53F0\u8BCD\u539F\u6587\u3002Hook \u76EE\u6807\u7701\u7565\u53C2\u6570\u7C7B\u578B\u4EE5\u517C\u5BB9\u751F\u6210\u5668\u767D\u540D\u5355\uFF1B\u751F\u6210\u5668\u4F1A\u628A\u4E0A\u9762\u7684\u5F62\u53C2\u7C7B\u578B\u4EA4\u7ED9\u8FD0\u884C\u671F MethodResolver \u6311\u552F\u4E00\u91CD\u8F7D\uFF080.2.83\uFF09\u3002 \u7C7B\u578B\u6587\u672C\u5B57\u6BB5\uFF1A_notionText\u3002",
+      "isPrimary": false,
+      "signature": "System.Void ngov3.RebootDialog::OnLanguageChanged()"
+    },
+    {
+      "id": "hook-004",
+      "kind": "hook",
+      "target": "Assembly-CSharp.dll!/ngov3.ShutDownDialog:OnLanguageChanged",
+      "candidateId": "tc-004",
+      "confidence": 0.75,
+      "description": "\u8BFB\u53D6 ngov3.ShutDownDialog::OnLanguageChanged\uFF1A\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\uFF08_notionText\uFF09\uFF1A\u65B9\u6CD5\u6CA1\u6709 string \u5F62\u53C2\uFF0C\u751F\u6210\u5668\u4F1A\u6309\u5B9E\u4F8B\u5B57\u6BB5\u515C\u5E95\u6717\u8BFB\u3002\u5B8C\u6574\u7B7E\u540D\uFF08Cecil\uFF09\uFF1A[Assembly-CSharp.dll] System.Void ngov3.ShutDownDialog::OnLanguageChanged()\u3002\u4F9D\u636E\uFF1A\u5019\u9009 tc-004 \u9759\u6001\u5F97\u5206 75\uFF0Cmedium\uFF1B\u4E0D\u542B\u53F0\u8BCD\u539F\u6587\u3002Hook \u76EE\u6807\u7701\u7565\u53C2\u6570\u7C7B\u578B\u4EE5\u517C\u5BB9\u751F\u6210\u5668\u767D\u540D\u5355\uFF1B\u751F\u6210\u5668\u4F1A\u628A\u4E0A\u9762\u7684\u5F62\u53C2\u7C7B\u578B\u4EA4\u7ED9\u8FD0\u884C\u671F MethodResolver \u6311\u552F\u4E00\u91CD\u8F7D\uFF080.2.83\uFF09\u3002 \u7C7B\u578B\u6587\u672C\u5B57\u6BB5\uFF1A_notionText\u3002",
+      "isPrimary": false,
+      "signature": "System.Void ngov3.ShutDownDialog::OnLanguageChanged()"
+    },
+    {
+      "id": "hook-005",
+      "kind": "hook",
+      "target": "Assembly-CSharp.dll!/ngov3.TimePassDialog:OnLanguageChanged",
+      "candidateId": "tc-005",
+      "confidence": 0.75,
+      "description": "\u8BFB\u53D6 ngov3.TimePassDialog::OnLanguageChanged\uFF1A\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\uFF08_notionText\uFF09\uFF1A\u65B9\u6CD5\u6CA1\u6709 string \u5F62\u53C2\uFF0C\u751F\u6210\u5668\u4F1A\u6309\u5B9E\u4F8B\u5B57\u6BB5\u515C\u5E95\u6717\u8BFB\u3002\u5B8C\u6574\u7B7E\u540D\uFF08Cecil\uFF09\uFF1A[Assembly-CSharp.dll] System.Void ngov3.TimePassDialog::OnLanguageChanged()\u3002\u4F9D\u636E\uFF1A\u5019\u9009 tc-005 \u9759\u6001\u5F97\u5206 75\uFF0Cmedium\uFF1B\u4E0D\u542B\u53F0\u8BCD\u539F\u6587\u3002Hook \u76EE\u6807\u7701\u7565\u53C2\u6570\u7C7B\u578B\u4EE5\u517C\u5BB9\u751F\u6210\u5668\u767D\u540D\u5355\uFF1B\u751F\u6210\u5668\u4F1A\u628A\u4E0A\u9762\u7684\u5F62\u53C2\u7C7B\u578B\u4EA4\u7ED9\u8FD0\u884C\u671F MethodResolver \u6311\u552F\u4E00\u91CD\u8F7D\uFF080.2.83\uFF09\u3002 \u7C7B\u578B\u6587\u672C\u5B57\u6BB5\uFF1A_notionText\u3002",
+      "isPrimary": false,
+      "signature": "System.Void ngov3.TimePassDialog::OnLanguageChanged()"
+    },
+    {
+      "id": "hook-006",
+      "kind": "hook",
+      "target": "Assembly-CSharp.dll!/ngov3.adieuDialog:OnLanguageChanged",
+      "candidateId": "tc-006",
+      "confidence": 0.75,
+      "description": "\u8BFB\u53D6 ngov3.adieuDialog::OnLanguageChanged\uFF1A\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\uFF08_notionText\uFF09\uFF1A\u65B9\u6CD5\u6CA1\u6709 string \u5F62\u53C2\uFF0C\u751F\u6210\u5668\u4F1A\u6309\u5B9E\u4F8B\u5B57\u6BB5\u515C\u5E95\u6717\u8BFB\u3002\u5B8C\u6574\u7B7E\u540D\uFF08Cecil\uFF09\uFF1A[Assembly-CSharp.dll] System.Void ngov3.adieuDialog::OnLanguageChanged()\u3002\u4F9D\u636E\uFF1A\u5019\u9009 tc-006 \u9759\u6001\u5F97\u5206 75\uFF0Cmedium\uFF1B\u4E0D\u542B\u53F0\u8BCD\u539F\u6587\u3002Hook \u76EE\u6807\u7701\u7565\u53C2\u6570\u7C7B\u578B\u4EE5\u517C\u5BB9\u751F\u6210\u5668\u767D\u540D\u5355\uFF1B\u751F\u6210\u5668\u4F1A\u628A\u4E0A\u9762\u7684\u5F62\u53C2\u7C7B\u578B\u4EA4\u7ED9\u8FD0\u884C\u671F MethodResolver \u6311\u552F\u4E00\u91CD\u8F7D\uFF080.2.83\uFF09\u3002 \u7C7B\u578B\u6587\u672C\u5B57\u6BB5\uFF1A_notionText\u3002",
+      "isPrimary": false,
+      "signature": "System.Void ngov3.adieuDialog::OnLanguageChanged()"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Plugin.cs",
+      "kind": "source",
+      "relativePath": "Plugin.cs",
+      "description": "\u63D2\u4EF6\u5165\u53E3\uFF1A\u914D\u7F6E\u3001\u8BED\u97F3\u6865\u521D\u59CB\u5316\u3001\u94A9\u5B50\u6302\u8F7D\u3001\u91CD\u8BFB\u952E"
+    },
+    {
+      "name": "Windose.A11y.csproj",
+      "kind": "project",
+      "relativePath": "Windose.A11y.csproj",
+      "description": "BepInEx5 / HarmonyX \u5DE5\u7A0B\uFF08netstandard2.1\uFF09"
+    },
+    {
+      "name": "Hooks/Hook_hook_001.cs",
+      "kind": "source",
+      "relativePath": "Hooks/Hook_hook_001.cs",
+      "description": "Hook \u9AA8\u67B6\uFF1AAssembly-CSharp.dll!/ngov3.sayonalastDialog:OnLanguageChanged"
+    },
+    {
+      "name": "Hooks/Hook_hook_002.cs",
+      "kind": "source",
+      "relativePath": "Hooks/Hook_hook_002.cs",
+      "description": "Hook \u9AA8\u67B6\uFF1AAssembly-CSharp.dll!/ngov3.HakkyoDialog:OnLanguageChanged"
+    },
+    {
+      "name": "Hooks/Hook_hook_003.cs",
+      "kind": "source",
+      "relativePath": "Hooks/Hook_hook_003.cs",
+      "description": "Hook \u9AA8\u67B6\uFF1AAssembly-CSharp.dll!/ngov3.RebootDialog:OnLanguageChanged"
+    },
+    {
+      "name": "Hooks/Hook_hook_004.cs",
+      "kind": "source",
+      "relativePath": "Hooks/Hook_hook_004.cs",
+      "description": "Hook \u9AA8\u67B6\uFF1AAssembly-CSharp.dll!/ngov3.ShutDownDialog:OnLanguageChanged"
+    },
+    {
+      "name": "Hooks/Hook_hook_005.cs",
+      "kind": "source",
+      "relativePath": "Hooks/Hook_hook_005.cs",
+      "description": "Hook \u9AA8\u67B6\uFF1AAssembly-CSharp.dll!/ngov3.TimePassDialog:OnLanguageChanged"
+    },
+    {
+      "name": "Hooks/Hook_hook_006.cs",
+      "kind": "source",
+      "relativePath": "Hooks/Hook_hook_006.cs",
+      "description": "Hook \u9AA8\u67B6\uFF1AAssembly-CSharp.dll!/ngov3.adieuDialog:OnLanguageChanged"
+    },
+    {
+      "name": "Platform/Speech.cs",
+      "kind": "source",
+      "relativePath": "Platform/Speech.cs",
+      "description": "\u5185\u5D4C\u8BED\u97F3\u6865\uFF1ASpeech"
+    },
+    {
+      "name": "Platform/A11yHost.cs",
+      "kind": "source",
+      "relativePath": "Platform/A11yHost.cs",
+      "description": "\u5185\u5D4C\u8BED\u97F3\u6865\uFF1AA11yHost \u5951\u7EA6\u5C42"
+    },
+    {
+      "name": "profile.json",
+      "kind": "config",
+      "relativePath": "profile.json",
+      "description": "\u751F\u6210\u7ED3\u679C\u6E05\u5355\uFF1A\u94A9\u5B50\u3001\u8DF3\u8FC7\u7684\u8865\u4E01\u70B9\u3001\u5F85\u4EBA\u5DE5\u8BA1\u6570"
+    },
+    {
+      "name": "build.ps1",
+      "kind": "script",
+      "relativePath": "build.ps1",
+      "description": "\u53EA\u7F16\u8BD1\u3001\u4E0D\u5199\u6E38\u620F\u76EE\u5F55\u7684\u6784\u5EFA\u811A\u672C"
+    },
+    {
+      "name": "README.md",
+      "kind": "documentation",
+      "relativePath": "README.md",
+      "description": "\u5DE5\u7A0B\u8BF4\u660E\u4E0E\u80FD\u529B\u8FB9\u754C"
+    },
+    {
+      "name": "\u5B89\u88C5\u8BF4\u660E.md",
+      "kind": "documentation",
+      "relativePath": "\u5B89\u88C5\u8BF4\u660E.md",
+      "description": "\u624B\u52A8\u5B89\u88C5\u6B65\u9AA4"
+    },
+    {
+      "name": "\u5378\u8F7D\u8BF4\u660E.md",
+      "kind": "documentation",
+      "relativePath": "\u5378\u8F7D\u8BF4\u660E.md",
+      "description": "\u5378\u8F7D\u6B65\u9AA4\uFF08\u4E0D\u52A8\u6E38\u620F\u672C\u4F53\uFF09"
+    },
+    {
+      "name": "NOTICE.md",
+      "kind": "documentation",
+      "relativePath": "NOTICE.md",
+      "description": "\u7B2C\u4E09\u65B9\u6765\u6E90\u4E0E\u8BB8\u53EF"
+    },
+    {
+      "name": "forge.manifest.json",
+      "kind": "other",
+      "relativePath": "forge.manifest.json",
+      "description": "\u751F\u6210\u8D26\u672C\uFF08\u5E42\u7B49/\u8986\u76D6\u5224\u5B9A\uFF09"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-101",
+      "severity": "high",
+      "description": "\u9759\u6001\u8BA1\u5212\u672A\u9A8C\u8BC1\u8FD0\u884C\u671F\u8C03\u7528\u987A\u5E8F/\u53C2\u6570\u975E\u7A7A\uFF1B\u672C\u8BA1\u5212 6 \u4E2A\u5165\u53E3\uFF08sayonalastDialog::OnLanguageChanged\u3001HakkyoDialog::OnLanguageChanged\u3001RebootDialog::OnLanguageChanged\u3001ShutDownDialog::OnLanguageChanged\uFF09\u9700\u5728 manual \u6A21\u5F0F\u590D\u6838\u3002",
+      "mitigation": "\u9996\u8F6E\u53EA\u5F00 manual \u6A21\u5F0F\uFF0C\u786E\u8BA4\u6BCF\u4E2A Hook \u547D\u4E2D\u540E\u518D\u5F00\u81EA\u52A8\u6717\u8BFB\u3002"
+    },
+    {
+      "id": "R-102",
+      "severity": "medium",
+      "description": "Hook Target \u53EA\u7528\u300C\u7C7B\u578B:\u65B9\u6CD5\u300D\uFF0C\u7701\u7565\u4E86\u53C2\u6570\u7C7B\u578B\uFF1B0.2.83 \u8D77\u751F\u6210\u5668\u4F1A\u7528\u8BC1\u636E\u91CC\u7684\u5B8C\u6574\u7B7E\u540D\u5728\u8FD0\u884C\u671F\u6311\u552F\u4E00\u91CD\u8F7D\uFF0C\u4F46\u8BC1\u636E\u7F3A\u7B7E\u540D\u6216\u91CD\u8F7D\u9760\u6CDB\u578B/\u7EE7\u627F\u533A\u5206\u65F6\u4ECD\u53EF\u80FD\u6B67\u4E49\u3002",
+      "mitigation": "\u5B8C\u6574\u7B7E\u540D\u5199\u5728\u8865\u4E01\u70B9 Description\uFF08\u5206\u6790\u9636\u6BB5\u5DF2\u5E26\uFF09\uFF1B\u82E5\u65E5\u5FD7\u4ECD\u62A5\u6B67\u4E49\uFF0C\u4EBA\u5DE5\u8865\u53C2\u6570\u7C7B\u578B\u6216\u53EA\u4FDD\u7559\u4E00\u4E2A\u91CD\u8F7D\u3002"
+    },
+    {
+      "id": "R-103",
+      "severity": "medium",
+      "description": "Choice \u7684\u9009\u9879\u6587\u672C\u4E0E\u56DE\u663E\u65F6\u673A\u672A\u7531\u9759\u6001\u5206\u6790\u8BC1\u660E\uFF1B\u5B9E\u6D4B\u56DE\u663E\u5EF6\u8FDF\u53EF\u8FBE\u6570\u5341\u79D2\u3002",
+      "mitigation": "\u52A0 choice_echo \u4E8B\u4EF6\u4E0E\u53BB\u91CD\u7A97\u53E3\uFF0C\u5FC5\u8981\u65F6\u4EBA\u5DE5\u786E\u8BA4\u9009\u9879\u56DE\u663E\u3002"
+    },
+    {
+      "id": "R-104",
+      "severity": "low",
+      "description": "AnimateText \u7684 string \u53C2\u6570\u53EF\u80FD\u662F\u672C\u5730\u5316\u7B80\u4E2D\uFF0CDOText/\u539F\u7A3F\u5C42\u53EF\u80FD\u662F\u65E5\u6587\uFF1B\u8DE8\u5C42\u914D\u5BF9\u672A\u9A8C\u8BC1\u3002",
+      "mitigation": "\u6309 docs/14 \u7684 language \u914D\u7F6E\u663E\u5F0F\u9009\u62E9\u6717\u8BFB\u5C42\uFF0C\u5E76\u4FDD\u7559\u4E24\u5C42 hash \u4F9B\u8FD0\u884C\u671F\u914D\u5BF9\u3002"
+    }
+  ],
+  "manualTodo": [
+    {
+      "id": "M-001",
+      "title": "\u8FD0\u884C\u671F manual \u6A21\u5F0F\u590D\u6838 Hook \u547D\u4E2D",
+      "detail": "\u786E\u8BA4\u672C\u8BA1\u5212\u5165\u53E3\u6309\u9884\u671F\u88AB\u8C03\u7528\u4E14\u80FD\u62FF\u5230\u6587\u672C\uFF1AsayonalastDialog::OnLanguageChanged\u3001HakkyoDialog::OnLanguageChanged\u3001RebootDialog::OnLanguageChanged\u3001ShutDownDialog::OnLanguageChanged\u3001TimePassDialog::OnLanguageChanged\u3001adieuDialog::OnLanguageChanged\u3002\u53EA\u62A5\u547D\u4E2D\u4E0D\u6717\u8BFB\u65F6\uFF0C\u68C0\u67E5\u5165\u53E3\u6709\u65E0\u5B57\u7B26\u4E32\u53C2\u6570\u3001\u5B9E\u4F8B\u6587\u672C\u5B57\u6BB5\u6216\u6587\u672C\u5C5E\u6027\u94FE\u3002",
+      "blocking": true
+    },
+    {
+      "id": "M-002",
+      "title": "\u786E\u8BA4\u9009\u9879\u6587\u672C\u4E0E\u56DE\u663E\u53BB\u91CD",
+      "detail": "\u9009\u9879\u6587\u672C/\u56DE\u663E\u65F6\u673A\u9700\u8FD0\u884C\u671F\u786E\u8BA4\uFF1B\u6309\u9009\u9879\u7F16\u53F7\u4E0E\u6587\u672C\u54C8\u5E0C\u8BBE\u77ED\u7A97\u53BB\u91CD\uFF0C\u907F\u514D\u91CD\u590D\u6717\u8BFB\u3002",
+      "blocking": true
+    },
+    {
+      "id": "M-003",
+      "title": "\u786E\u8BA4\u6717\u8BFB\u8BED\u8A00\u5C42\u4E0E\u6587\u672C\u6765\u6E90",
+      "detail": "\u591A\u8BED\u8A00\u7248\u672C\u9700\u8981\u786E\u8BA4\u6717\u8BFB\u54EA\u4E00\u5C42\uFF08\u5982\u7B80\u4E2D/\u539F\u6587\uFF09\uFF1B\u5728 profile \u663E\u5F0F\u5199 language\uFF0C\u5E76\u4FDD\u7559\u54C8\u5E0C\u4F9B\u914D\u5BF9\u3002",
+      "blocking": false
+    },
+    {
+      "id": "M-004",
+      "title": "\u6838\u5BF9\u751F\u6210\u5668\u7684 Hook \u76EE\u6807\u89E3\u6790",
+      "detail": "\u751F\u6210\u5668\u53EA\u63A5\u53D7\u57FA\u7840\u7C7B\u578B\u53C2\u6570\uFF1B\u82E5\u8FD0\u884C\u671F\u62A5\u540C\u540D\u91CD\u8F7D\u6B67\u4E49\uFF0C\u6309\u5B8C\u6574\u7B7E\u540D\u4EBA\u5DE5\u6307\u5B9A\u3002",
+      "blocking": false
+    },
+    {
+      "id": "M-006",
+      "title": "\u9010\u6761\u6D88\u5316\u5206\u6790\u9636\u6BB5\u7684\u672A\u9A8C\u8BC1\u9879",
+      "detail": "\u8FD0\u884C\u671F\u672A\u5B9E\u6D4B\uFF08\u672C\u9002\u914D\u5668\u53EA\u5728\u53EA\u8BFB\u9759\u6001\u5206\u6790\u9636\u6BB5\uFF1Bmanual/auto \u6A21\u5F0F\u7531\u540E\u7EED\u8FD0\u884C\u671F\u6B65\u9AA4\u9A8C\u8BC1\uFF09\u3002\uFF1B\u9009\u9879 Choice \u7684\u6587\u672C\u6765\u6E90\u4E0E\u56DE\u663E\u65F6\u673A\u672A\u7531 IL \u8BC1\u660E\u3002\uFF1B\u6587\u672C\u5165\u53E3\u7684 string \u53C2\u6570\u662F\u5426\u4E0E\u663E\u793A\u5C42\u4E00\u81F4\uFF08\u591A\u8BED\u8A00/\u53CC\u5C42\u6587\u672C\u65F6\uFF09\uFF0C\u672A\u505A\u8DE8\u5C42\u914D\u5BF9\u3002\uFF1BHarmony Postfix \u7684\u53C2\u6570\u540D/\u7C7B\u578B/\u987A\u5E8F\u9700\u4E0E\u5B9E\u9645\u8FD0\u884C\u7A0B\u5E8F\u96C6\u4E00\u81F4\uFF1B\u751F\u6210\u5668\u4F1A\u6309\u8BC1\u636E\u4E3A\u542B\u5B57\u7B26\u4E32\u53C2\u6570\u7684\u94A9\u5B50\u63A5\u7EBF\u6717\u8BFB\uFF0C\u4F46\u4ECD\u4EE5\u8FD0\u884C\u671F\u65E5\u5FD7 [Speech] \u4E3A\u51C6\u3002\uFF1Bprofile \u672A\u663E\u5F0F\u914D\u7F6E language\uFF0C\u6309 docs/14 \u9ED8\u8BA4 sc \u5206\u6790\uFF1B\u5982\u9700 tc/ja/en \u8BF7\u663E\u5F0F\u914D\u7F6E\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-full-keyboard",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u6E38\u620F\u672C\u8EAB\u80FD\u4E0D\u80FD\u5168\u7A0B\u53EA\u7528\u952E\u76D8\u5B8C\u6210\uFF08\u4E0D\u4F9D\u8D56\u9F20\u6807/\u89E6\u6478\uFF09\uFF1F",
+      "detail": "\u51B3\u5B9A\u70ED\u952E\u662F\u5426\u4E0E\u6E38\u620F\u64CD\u4F5C\u51B2\u7A81\uFF0C\u4EE5\u53CA\u662F\u5426\u9700\u8981\u5728\u62A5\u544A\u91CC\u58F0\u660E\u201C\u5BFC\u822A\u4ECD\u4F9D\u8D56\u9F20\u6807\u201D\u3002 \u8FD0\u884C forge clarify --answer full-keyboard=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-occupied-keys",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u6E38\u620F\u91CC\u6709\u6CA1\u6709\u6211\u4EEC\u6CA1\u63A2\u6D4B\u5230\u7684\u6309\u952E\u5360\u7528\uFF08\u4F8B\u5982\u67D0\u4E2A\u529F\u80FD\u53EA\u80FD\u7528\u67D0\u952E\u89E6\u53D1\uFF09\uFF1F",
+      "detail": "\u65E0\u969C\u788D\u70ED\u952E\u8981\u907F\u5F00\u6E38\u620F\u5DF2\u6709\u6309\u952E\uFF0C\u5426\u5219\u4F1A\u62A2\u952E\uFF1B\u9759\u6001\u626B\u63CF\u8BFB\u4E0D\u5230\u8FD0\u884C\u65F6\u6539\u952E/\u539F\u751F\u8F93\u5165\u3002 \u8FD0\u884C forge clarify --answer occupied-keys=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-occupied-keys-list",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u5982\u679C\u9700\u8981\u8865\u5145\u6309\u952E\uFF0C\u8BF7\u5217\u51FA\uFF08\u9017\u53F7\u5206\u9694\uFF0C\u4F8B\u5982 F5,Enter,G\uFF09\u3002",
+      "detail": "\u628A\u73A9\u5BB6\u5DF2\u77E5\u3001\u9759\u6001\u5206\u6790\u6F0F\u6389\u7684\u6309\u952E\u5E76\u8FDB\u952E\u76D8\u9762\uFF0C\u540E\u7EED\u70ED\u952E\u907F\u8BA9\u4E0E\u7B80\u62A5\u90FD\u4F7F\u7528\u5B83\u3002 \u8FD0\u884C forge clarify --answer occupied-keys-list=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-voice-over",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u6E38\u620F\u6709\u914D\u97F3\u5417\uFF1F",
+      "detail": "\u6709\u914D\u97F3\u65F6\uFF0C\u6B63\u6587\u6717\u8BFB\u53EF\u80FD\u4E0E\u914D\u97F3\u91CD\u590D\uFF1B\u9700\u8981\u51B3\u5B9A\u662F\u5426\u8DF3\u8FC7\u5DF2\u914D\u97F3\u53F0\u8BCD\u3002 \u8FD0\u884C forge clarify --answer voice-over=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-avoid-voiced-lines",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u9700\u8981\u907F\u5F00\u5DF2\u914D\u97F3\u7684\u5267\u60C5\u53F0\u8BCD\u3001\u53EA\u6717\u8BFB\u672A\u914D\u97F3\u6587\u672C\u5417\uFF1F",
+      "detail": "\u907F\u514D\u201C\u914D\u97F3 \u002B TTS\u201D\u53CC\u91CD\u6717\u8BFB\uFF1B\u8FD9\u901A\u5E38\u9700\u8981\u9010\u53E5\u914D\u97F3\u5143\u6570\u636E\uFF0C\u5DE5\u5177\u76EE\u524D\u4E0D\u80FD\u81EA\u52A8\u5224\u65AD\u3002 \u8FD0\u884C forge clarify --answer avoid-voiced-lines=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-qte",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u6E38\u620F\u5B58\u5728\u9700\u8981\u5FEB\u901F\u53CD\u5E94\u7684\u73AF\u8282\uFF08QTE\u3001\u9650\u65F6\u9009\u9879\u7B49\uFF09\u5417\uFF1F",
+      "detail": "\u8BFB\u5C4F\u6717\u8BFB\u4F1A\u5360\u7528\u65F6\u95F4\uFF0CQTE \u53EF\u80FD\u65E0\u6CD5\u5B8C\u6210\uFF1B\u9700\u8981\u63D0\u524D\u5217\u5165\u4EBA\u5DE5\u5F85\u529E\u3002 \u8FD0\u884C forge clarify --answer qte=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    },
+    {
+      "id": "clarify-qte-assist",
+      "title": "\u6F84\u6E05\u672A\u56DE\u7B54\uFF1A\u9700\u8981\u5BF9\u5FEB\u901F\u53CD\u5E94\u73AF\u8282\u505A\u96BE\u5EA6\u964D\u4F4E\u5417\uFF1F",
+      "detail": "\u5DE5\u5177\u4E0D\u80FD\u4FEE\u6539\u6E38\u620F\u5185\u89C4\u5219\uFF1B\u53EA\u80FD\u5217\u51FA\u4EBA\u5DE5\u65B9\u6848\uFF08\u6539\u914D\u7F6E/\u5916\u6302\u811A\u672C/\u66FF\u4EE3\u64CD\u4F5C\uFF09\u3002 \u8FD0\u884C forge clarify --answer qte-assist=\u003C\u503C\u003E \u8BB0\u5F55\u7B54\u6848\uFF1B\u672A\u786E\u8BA4\u4E0D\u4F1A\u5F53\u6210\u5DF2\u77E5\u6761\u4EF6\u3002",
+      "blocking": false
+    }
+  ],
+  "generation": {
+    "maxHooks": 6,
+    "allowMissingHook": false,
+    "extraReferences": []
+  },
+  "warnings": [],
+  "skippedHooks": [],
+  "hotkeys": [
+    {
+      "actionId": "repeat",
+      "displayName": "\u91CD\u8BFB\u4E0A\u4E00\u53E5",
+      "preferredKey": "=",
+      "assignedKey": "=",
+      "skipped": false,
+      "skippedKeys": [],
+      "reason": "\u4F7F\u7528\u9ED8\u8BA4\u952E =\uFF08\u672A\u68C0\u6D4B\u5230\u6E38\u620F\u5360\u7528\uFF09\u3002"
+    },
+    {
+      "actionId": "nav_toggle",
+      "displayName": "\u63A7\u4EF6\u5BFC\u822A\u5F00\u5173",
+      "preferredKey": "F2",
+      "assignedKey": "F2",
+      "skipped": false,
+      "skippedKeys": [],
+      "reason": "\u4F7F\u7528\u9ED8\u8BA4\u952E F2\uFF08\u672A\u68C0\u6D4B\u5230\u6E38\u620F\u5360\u7528\uFF09\u3002"
+    },
+    {
+      "actionId": "hover_read",
+      "displayName": "\u6717\u8BFB\u60AC\u505C\u63D0\u793A",
+      "preferredKey": "F3",
+      "assignedKey": "F3",
+      "skipped": false,
+      "skippedKeys": [],
+      "reason": "\u4F7F\u7528\u9ED8\u8BA4\u952E F3\uFF08\u672A\u68C0\u6D4B\u5230\u6E38\u620F\u5360\u7528\uFF09\u3002"
+    },
+    {
+      "actionId": "read_screen",
+      "displayName": "\u6717\u8BFB\u6574\u5C4F\u6587\u672C",
+      "preferredKey": "F4",
+      "assignedKey": "F4",
+      "skipped": false,
+      "skippedKeys": [],
+      "reason": "\u4F7F\u7528\u9ED8\u8BA4\u952E F4\uFF08\u672A\u68C0\u6D4B\u5230\u6E38\u620F\u5360\u7528\uFF09\u3002"
+    }
+  ]
+}

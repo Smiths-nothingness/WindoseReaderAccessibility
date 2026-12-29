@@ -1,0 +1,5 @@
+out/
+decompiled/
+tmp/
+tools/CodeMap/bin/
+tools/CodeMap/obj/
