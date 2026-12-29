@@ -1,6 +1,6 @@
 # WindoseReader
 
-**状态：进行中**（Release 构建 `F4BB0881…A42C8` 已通过严格构建与离线验证；Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
+**状态：进行中**（Release 构建已通过严格构建与离线验证；Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
 
 本仓库是**专门针对 Steam 游戏《主播女孩重度依赖》（NEEDY GIRL OVERDOSE，AppID 1451940）** 的屏幕阅读器辅助补丁 —— 一个 Unity（Mono）游戏的进程内读屏模组：构建时用 Mono.Cecil 改写 `Assembly-CSharp.dll` 的 6 个对话框注入点，安装 `WindoseReader.dll` 与 `prism.dll`，通过 Prism 让 NVDA 朗读当前菜单、设置、对白和选项。
 
@@ -26,14 +26,14 @@
 >
 > - **游戏名与商店资料**：2026 年 12 月 29 日核对 Steam 商店页，确认开发者、发行商、发售日期、商店特性与支持语言。
 > - **引擎与运行环境**：来自本机游戏程序集与构建验证（`Windose_Data/Managed/Assembly-CSharp.dll` 与 Unity 托管模块）。
-> - **兼容性**：上述资料是商店信息，不是版本兼容证明。构建与安装只接受固定哈希的游戏程序集，见 `work/windose-reader/Target.ps1`。
+> - **兼容性**：上述资料是商店信息，不是版本兼容证明。构建与安装只接受匹配版本的游戏程序集，见 `work/windose-reader/Target.ps1`。
 
 > ## ⚠️ 郑重警告（请务必阅读）
 >
 > - 本项目是 **AI 辅助生成**的**非官方**第三方读屏补丁，**非正式发行版**。
 > - **请务必支持正版：本辅助仅面向已合法取得《主播女孩重度依赖》的玩家。** 请勿传播游戏副本。
 > - 本项目**不保证可用、不保证稳定**。安装前请备份重要数据，并保留 `backups` 目录与恢复收据。
-> - 构建与安装会校验游戏程序集和 `prism.dll` 的固定哈希；提示不符时请停下，不要强行覆盖。
+> - 构建与安装会核对游戏程序集和 `prism.dll` 是否匹配；提示不符时请停下，不要强行覆盖。
 > - 本仓库的源码树是**源码快照，不含任何二进制**；`prism.dll` 需自备，没有它无法编译或发声。
 > - 快进会跳过尚未听过的对白；读屏依赖 NVDA，没有真人听感验收。
 
@@ -65,9 +65,9 @@
 前提：
 
 1. 把本仓库作为 `windose-a11y` 项目根使用，源码位于 `work/windose-reader/`，并保留 `games/windose/02-decide/plan.json`（`Build.ps1` 用它核对 6 个对话框注入目标名称）。
-2. 本机装有匹配版本的正版游戏（`Target.ps1` 默认 `D:\Steam\steamapps\common\NEEDY GIRL OVERDOSE`，可用环境变量 `WINDOSE_GAME_DIR` 覆盖）；`Assembly-CSharp.dll` 原件 SHA-256 为 `2AEAD7CA…901D`。
+2. 本机装有匹配版本的正版游戏（`Target.ps1` 默认 `D:\Steam\steamapps\common\NEEDY GIRL OVERDOSE`，可用环境变量 `WINDOSE_GAME_DIR` 覆盖）。
 3. Windows .NET Framework 4.0 x64 `csc.exe`、PowerShell 7、NuGet Mono.Cecil 0.11.6；游戏库还需包含 `UnityEngine.IMGUIModule.dll`。
-4. 自备 `work/windose-reader/vendor/prism.dll`（第三方桥接件，因再分发许可未明未随仓库提供；`Target.ps1` 会校验 SHA-256 `6D667534…A2B3`）。
+4. 自备 `work/windose-reader/vendor/prism.dll`（第三方桥接件，因再分发许可未明未随仓库提供）。
 
 在项目根用 PowerShell 7 执行（先正常关闭游戏）：
 
@@ -111,8 +111,8 @@ pwsh -NoProfile -File "$p\Build.ps1"
 
 ## 已知问题 / 注意事项
 
-- **游戏更新后可能失效**。本版只接受核对过哈希的游戏程序集与相关文件。
-- 最新构建 `F4BB0881…A42C8`（81,408 字节，Release 优化构建，2026-12-29）只完成严格构建与离线验证，**尚无实机运行证据**；Webcam 点按、JINE 发送、密码编辑与实体键盘/输入法/系统剪贴板往返、本地化切换、四段变身口述、结局收集页均待玩家复测。
+- **游戏更新后可能失效**。本版只接受匹配版本的游戏程序集与相关文件。
+- 最新 Release 构建（81,408 字节，2026-12-29）只完成严格构建与离线验证，**尚无实机运行证据**；Webcam 点按、JINE 发送、密码编辑与实体键盘/输入法/系统剪贴板往返、本地化切换、四段变身口述、结局收集页均待玩家复测。
 - 密码框内容仍明文播报；复制/剪切后明文会留在系统剪贴板直到被覆盖。没有新增撤销/重做或自动清空剪贴板。
 - 只有读屏后端接受请求的记录，没有真人听感、语速或打断验收；也没有验证 NVDA 以外的读屏器。
 - 尚未迁移到事件驱动、无轮询架构（仍有逐帧输入读取、约 0.2 秒界面扫描与 3 秒重试）。
@@ -141,14 +141,13 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 ├─ README.md                    项目说明（本文件）
 ├─ LICENSE                      0BSD 许可全文
 ├─ SOURCE_PACKAGE.md            快照说明、文件清单与重建步骤
-├─ SHA256SUMS.txt               23 个文件的 SHA-256 清单（不含自身与本 README）
 ├─ games/windose/02-decide/plan.json   Build.ps1 核对 6 个对话框注入目标
 └─ work/windose-reader/
    ├─ README.md                 玩家操作说明与验证命令
    ├─ HANDOFF.md                交付状态、文件职责与验证边界
    ├─ Build.ps1                 严格构建入口
    ├─ Deploy.ps1                预检、备份、安装、验证与回滚
-   ├─ Target.ps1                目标路径与固定哈希
+   ├─ Target.ps1                目标路径与版本校验
    ├─ Prism.cs                  prism.dll 的进程内读屏后端绑定
    ├─ Loc.cs                    模组自有提示的本地化资源表
    ├─ Reader.cs                 富文本清理、摘要、去重与字幕缓冲
@@ -174,7 +173,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 - **编辑反馈**：`TextEditing.cs` 保存上一帧文本/选区/剪贴板，为光标、选区、全选、复制、剪切、粘贴与输入/删除生成中英文提示，并恢复被 TMP Password 分支清空的剪贴板。
 - **反射适配**：`GameUI.cs` 适配 Webcam（仅 `AmeHead._button` 读「摸摸糖糖」）、JINE（`_submit` 读「发送消息」）、题材、登录、通知、奖励、结局屏、结局收集与 `BankAnimation` 状态。
 - **口述状态机**：`TransformationDescription.cs` 按真实秒数、亮/暗变体与复位管理一次投递。
-- **构建与验证**：`Build.ps1` 调 `csc`、`ReaderTests`、`Preview`；`Deploy.ps1` 负责备份、哈希校验、事务和回滚。
+- **构建与验证**：`Build.ps1` 调 `csc`、`ReaderTests`、`Preview`；`Deploy.ps1` 负责备份、校验、事务和回滚。
 
 ### 几条踩过的坑（改之前请先读）
 
@@ -184,26 +183,13 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 - **`ChipGetCover` 是独立覆盖层**，`isChipGetting=True` 会挡住时间推进；`EndingBlue(Clone)` 也不是 Window，都要单独建面板。
 - **TMP 密码框的 Ctrl+C / Ctrl+X 会把系统剪贴板写空**（`InputType.Password` 分支），要在下一帧从上一选区恢复 `GUIUtility.systemCopyBuffer`，空选区则保留旧剪贴板。
 - **Webcam 的 `AmeHead._button` 与 JINE 的 `_submit` 是两个不同对象/动作**：前者调 `Nade()` 并递增 `NadeCount`，后者调 `sendMessage(_inputField.text)`；不要合并命名。新增编辑反馈用到 `UnityEngine.IMGUIModule`，`Preview.exe` 已解析该引用。
-- **不要直接替换游戏 DLL 或存档**；`Deploy.ps1` 负责备份与回滚，`Target.ps1` 固定哈希。
+- **不要直接替换游戏 DLL 或存档**；`Deploy.ps1` 负责备份与回滚，`Target.ps1` 固定版本与校验。
 
 ---
 
 ## 如何复现分析
 
-准备自己合法取得的对应游戏版本。完整核对可先验证 `SHA256SUMS.txt`（23 个文件，CRLF 行尾，`sha256sum -c` 需先去 `\r`）：
-
-```bash
-python -c "
-import hashlib, pathlib
-for line in pathlib.Path('SHA256SUMS.txt').read_text(encoding='utf-8-sig').splitlines():
-    line = line.strip()
-    if not line or line.startswith('AI Message'): continue
-    h, rel = line.split(None, 1)
-    p = pathlib.Path(rel.strip())
-    assert hashlib.sha256(p.read_bytes()).hexdigest().upper() == h.upper(), rel
-print('all files OK')
-"
-```
+准备自己合法取得的对应游戏版本，把本仓库作为 `windose-a11y` 项目根，按[安装](#安装仅限正版玩家)一节的前提放好游戏与 `prism.dll`，然后执行 `Build.ps1` 即可复现构建。
 
 构建自带离线验证（不需要 Node.js，也不联网）：
 
