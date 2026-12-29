@@ -12,6 +12,8 @@ namespace WindoseReader
         private readonly Focus focus = new Focus();
         private readonly CaptionBuffer captions = new CaptionBuffer();
         private readonly TransformationDescription describing = new TransformationDescription();
+        private readonly TextEditFeedback editFeedback = new TextEditFeedback();
+        private TMP_InputField editField;
         private EventSystem captured;
         private bool desktop, moved;
         private float refreshAt;
@@ -52,6 +54,34 @@ namespace WindoseReader
             var plain = selected.GetComponentInParent<InputField>();
             return (tmp && tmp.isFocused) || (plain && plain.isFocused);
         }
+        private static EditOp EditCommand()
+        {
+            bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+            bool shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+            if (ctrl && !shift && !alt)
+            {
+                if (Input.GetKeyDown(KeyCode.A)) return EditOp.SelectAll;
+                if (Input.GetKeyDown(KeyCode.C)) return EditOp.Copy;
+                if (Input.GetKeyDown(KeyCode.X)) return EditOp.Cut;
+                if (Input.GetKeyDown(KeyCode.V)) return EditOp.Paste;
+            }
+            if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.RightArrow) ||
+                Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.DownArrow) ||
+                Input.GetKeyDown(KeyCode.Home) || Input.GetKeyDown(KeyCode.End) ||
+                Input.GetKeyDown(KeyCode.PageUp) || Input.GetKeyDown(KeyCode.PageDown)) return EditOp.Navigate;
+            return EditOp.None;
+        }
+        private static string ClipboardText()
+        {
+            try { return GUIUtility.systemCopyBuffer ?? ""; }
+            catch (Exception) { return ""; }
+        }
+        private static void SetClipboardText(string value)
+        {
+            try { GUIUtility.systemCopyBuffer = value ?? ""; }
+            catch (Exception) { }
+        }
         // Leave pointer events enabled. Suppress duplicate native navigation only
         // while our virtual cursor owns a screen and restore the previous state.
         private void Release()
@@ -87,16 +117,29 @@ namespace WindoseReader
                 if (!probe && Application.isFocused && Editing(es))
                 {
                     Release(); Speech.Browsing = false;
+                    var selected = es.currentSelectedGameObject;
+                    var tmp = selected ? selected.GetComponentInParent<TMP_InputField>() : null;
                     if (Input.GetKeyDown(KeyCode.Escape))
                     {
-                        var selected = es.currentSelectedGameObject;
-                        var tmp = selected ? selected.GetComponentInParent<TMP_InputField>() : null;
                         if (tmp) tmp.DeactivateInputField();
+                        editFeedback.Reset(); editField = null;
                         previousLabel = Reader.PasswordField(tmp ? tmp.text : "");
                         Speech.Speak(Loc.T("login.input_ended", previousLabel), true);
                     }
+                    else if (tmp)
+                    {
+                        if (editField != tmp) { editField = tmp; editFeedback.Reset(); }
+                        if (Input.GetKeyDown(KeyCode.F1)) Speech.Speak(Loc.T("login.hint"), true);
+                        string clipboardWrite;
+                        string feedback = editFeedback.Observe(tmp.text, tmp.selectionStringAnchorPosition, tmp.selectionStringFocusPosition,
+                            ClipboardText(), EditCommand(), out clipboardWrite);
+                        if (clipboardWrite != null) SetClipboardText(clipboardWrite);
+                        if (!string.IsNullOrEmpty(feedback)) Speech.Speak(feedback, true);
+                    }
+                    else { editFeedback.Reset(); editField = null; }
                     return;
                 }
+                editFeedback.Reset(); editField = null;
                 if (!probe && (!Application.isFocused || Editing(es))) { Release(); Speech.Browsing = false; return; }
                 Key key = probe ? Automation.Poll(this) : InputKey();
                 if (key == Key.None && Time.unscaledTime < refreshAt) return;

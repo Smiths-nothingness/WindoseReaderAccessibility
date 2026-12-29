@@ -140,7 +140,7 @@ internal sealed class Preview
         // against the game's stripped assemblies, never the desktop fallback.
         foreach (var reference in bridge.AssemblyReferences)
         {
-            if (!new[] { "UnityEngine.CoreModule", "UnityEngine.InputLegacyModule", "UnityEngine.UI", "UnityEngine.UIModule", "UnityEngine.TextRenderingModule", "Unity.TextMeshPro", "mscorlib" }.Contains(reference.Name))
+            if (!new[] { "UnityEngine.CoreModule", "UnityEngine.IMGUIModule", "UnityEngine.InputLegacyModule", "UnityEngine.UI", "UnityEngine.UIModule", "UnityEngine.TextRenderingModule", "Unity.TextMeshPro", "mscorlib" }.Contains(reference.Name))
                 throw new InvalidDataException("Unexpected dependency: " + reference.Name);
             var resolved = bridge.AssemblyResolver.Resolve(reference);
             if (!String.Equals(Path.GetDirectoryName(resolved.MainModule.FileName), managed, StringComparison.OrdinalIgnoreCase))

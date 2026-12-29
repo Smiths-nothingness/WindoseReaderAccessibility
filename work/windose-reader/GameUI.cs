@@ -290,6 +290,8 @@ namespace WindoseReader
             if (poketter) return Poketter(root, poketter);
             var chooser = root.GetComponentInChildren(GameType("NetachipChooser"));
             if (chooser) return Topics(chooser);
+            Component webcam = root.GetComponentInChildren(GameType("App_Webcam"));
+            if (webcam) return Webcam(webcam);
             Component settings = root.GetComponentInChildren(GameType("ControllPanelView"));
             if (settings) return Settings(settings);
             foreach (string name in new[] { "adieuDialog", "HakkyoDialog", "RebootDialog", "ShutDownDialog", "TimePassDialog", "sayonalastDialog", "EndingDialog" })
@@ -321,6 +323,22 @@ namespace WindoseReader
             normal.AllowDesktop = true;
             foreach (var s in root.GetComponentsInChildren<Selectable>()) normal.Add(s, Text(s));
             return normal;
+        }
+
+        private static Panel Webcam(Component view)
+        {
+            var p = new Panel("Webcam", Loc.T("shortcut.webcam"), view);
+            p.AllowDesktop = true;
+            // App_Webcam uses the Amehead Button as its interaction target:
+            // clicking it calls Nade() and increments the game's NadeCount.
+            // Do not expose other unnamed image/raycast buttons on the view as
+            // separate actions; they are not distinct player choices.
+            Component head = Member(view, "AmeHead") as Component;
+            if (!head) head = view.GetComponentInChildren(GameType("Amehead"), false);
+            Button pet = head ? Member(head, "_button") as Button : null;
+            if (!pet && head) pet = head.GetComponent<Button>();
+            if (pet) p.Add(pet, Loc.T("webcam.pet"));
+            return p;
         }
 
         private static Panel Topics(Component chooser)

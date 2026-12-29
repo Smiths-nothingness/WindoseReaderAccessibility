@@ -1,11 +1,11 @@
 # WindoseReader 交接说明
 
-更新：2026-12-28（Asia/Shanghai）；对象：Steam Windows《NEEDY GIRL OVERDOSE》内部测试读屏模组。非正式发行版，请勿公开传播。
+更新：2026-12-29（Asia/Shanghai）；对象：Steam Windows《NEEDY GIRL OVERDOSE》内部测试读屏模组。非正式发行版，请勿公开传播。
 
 ## 1. 交付状态
 
-- 最新严格构建（2026-12-28 19:19，口述文案微调）：**126 项 `ReaderTests` 通过、225 个成员引用可解析、Prism 初始化 NVDA、18 个方法指令数变化符合预期、原主程序集哈希未变**。
-- 已安装 `WindoseReader.dll`（75,264 字节）SHA-256：`25890C5D397953B446B8544E7FD6B31C404AF8A7027FBDB2BBF392B525929AD4`；`Deploy.ps1 -Action Verify` 通过。**此最新构建尚未启动游戏或做人耳/玩家实测。** 18:42 的 `D20119AC…046852` 带入本地化、收集与口述初版，同样未实机；更早 `73ABEB3E…D076CC` 与 `90A6B006…B3D7E70` 已有玩家使用。19:19 仅更新口述文案与对应断言，其余逻辑不变。
+- 最新严格构建（2026-12-29 10:04，Webcam/JINE 命名与密码编辑修订）：**162 项 `ReaderTests` 通过、231 个成员引用可解析、Prism 初始化 NVDA、18 个方法指令数变化符合预期、原主程序集哈希未变**。
+- 已安装 `WindoseReader.dll`（81,408 字节）SHA-256：`5BA414742E86CD00A72AE9908BC306BF804765DE4F251487C602B3836A4116CE`；`Deploy.ps1 -Action Verify` 通过。**此最新构建尚未启动游戏或做人耳/实体键盘/剪贴板实测。** 18:42 的 `D20119AC…046852` 带入本地化、收集与口述初版；19:19 的 `25890C5D…25929AD4` 微调口述文案；两者同样未实机。更早 `73ABEB3E…D076CC` 与 `90A6B006…B3D7E70` 已有玩家使用。12-29 只改以下输入/交流映射与编辑提示，未改游戏状态或存档。
 - 对应补丁 `Assembly-CSharp.dll` SHA-256：`9372D7A4232D7F40FE67C256F8741DD8322030B7523D77219E780EF93E194BC8`。
 - 干净原件 SHA-256：`2AEAD7CAF7AA003F7C3FE68988FC7BEFD989B29E1BA74F65305BCBE65456901D`。
 - `vendor/prism.dll` SHA-256：`6D6675346D69670EE96320937248FC4E3845632E4C1A01374DC93BC49BDFA2B3`（第三方桥接件，未在源码包中重分发）。
@@ -16,13 +16,14 @@
 | 文件 | 职责 |
 |---|---|
 | `Prism.cs` | 进程内绑定 `prism.dll`，按 NVDA→其他读屏候选初始化，只使用读屏后端，不请求 SAPI/OneCore。 |
-| `Loc.cs` | 模组自有提示的唯一资源表：zh-CN／en-US 各 176 键，读取游戏 `CurrentLanguage`；游戏原文不复制。 |
+| `Loc.cs` | 模组自有提示的唯一资源表：zh-CN／en-US 各 190 键，读取游戏 `CurrentLanguage`；游戏原文不复制。 |
 | `Reader.cs` | 纯策略：清理富文本，去重消息/提示/选项；选项与提示只返回正文；推文、状态、直播摘要、印章语义名、JINE 行格式与密码框状态、直播 CaptionBuffer。 |
 | `Speech.cs` | Ready 启动与简短就绪提示、朗读/回顾路径、固定格式状态输出、可选测试事件旁路；不保存游戏正文到正式状态文件。 |
 | `Focus.cs` | 按控件实例身份记忆每页焦点、导航步进、快捷方式名称、Shift+R 内存回顾；当前项和回顾只输出名称/文本，不附位置或总数。 |
-| `GameUI.cs` | 反射适配游戏控件与窗口：JINE/JINE2D、主题、登录、通知、奖励、EndingScreen、`EndingOmake` 结局收集、`BankAnimation` 状态探针等。 |
-| `Navigator.cs` | 游戏内 `DontDestroyOnLoad` 输入/焦点导航；只读控件并调用真实 Button/事件；文字输入时把按键交给游戏。 |
+| `GameUI.cs` | 反射适配游戏控件与窗口：JINE/JINE2D、主题、登录、通知、奖励、EndingScreen、`EndingOmake` 结局收集、`BankAnimation` 状态探针；Webcam 只暴露 `AmeHead._button`→“摸摸糖糖”。 |
+| `Navigator.cs` | 游戏内 `DontDestroyOnLoad` 输入/焦点导航；只读控件并调用真实 Button/事件；文字输入时让原生 TMP 处理按键，并桥接编辑态反馈/剪贴板恢复。 |
 | `TransformationDescription.cs` | `BankAnimation` 四段口述的纯状态机；按真实秒数、亮/暗变体、复位管理一次投递。 |
+| `TextEditing.cs` | 纯状态反馈器：保存上一帧文本/选区/剪贴板，为光标、选择、全选、复制、剪切、粘贴与实际输入生成中英文提示；供 `Navigator` 恢复被 TMP Password 分支清空的剪贴板。 |
 | `Automation.cs` | 仅当环境变量 `WINDOSE_READER_AUTO` 指向本地目录时启用的测试探针；普通启动不创建日志。 |
 | `ReaderTests.cs` | 自包含严格断言与 Prism 初始化/重开检查。 |
 | `Preview.cs` | 离线 Cecil 引用检查并生成 `out\ngo-prism\Assembly-CSharp.dll.preview`；不直接写游戏目录。 |
@@ -55,10 +56,11 @@ pwsh -NoProfile -File "$p\Build.ps1"
 
 ## 4. 最新版变化与既有能力
 
-- **本地化里程碑（2026-12-28 18:42）**：`Loc.cs` 集中 zh-CN/en-US 各 176 键，按游戏 `Settings.CurrentLanguage.Value` 选 EN→en-US、其他→zh-CN，资源表仅模组自有文本；游戏原文仍取 TMP/状态。`Reader.TweetLabel`/状态/直播/回顾/表单/通知/收集/口述均迁入。无 CJK 产品提示字面量残留；静态审计、126断言通过，待实机切换语言听测。
+- **本地化里程碑（2026-12-28 18:42；12-29 增至各 190 键）**：`Loc.cs` 集中 zh-CN/en-US 词条，按游戏 `Settings.CurrentLanguage.Value` 选 EN→en-US、其他→zh-CN，资源表仅模组自有文本；游戏原文仍取 TMP/状态。`Reader.TweetLabel`/状态/直播/回顾/表单/通知/收集/口述/输入反馈均迁入。无 CJK 产品提示字面量残留；12-29 审计 zh/en 190/190、键集一致、169 个固定调用键均命中；待实机切换语言听测。
 - **开播前变身口述**：19:19 仅改词句；`GameUI.BankPlaying` 反射只读活跃 `App_BankView._anim` 与裁剪运行库实际字段 `m_Length`/`m_NormalizedTime`；`TransformationDescription` 在 0／2.25／7.50／12.17 秒四段提交，亮暗 `_B` 分流、失焦/结束/重播复位，走 `Speech.Caption` 非打断队列。文案已明确称呼糖糖→超天酱并纠正动作/配色；MIMO Flash 的误读与采纳边界见 `docs/modules/audio-description-bank.md`；未实机听测。
+- **12-29 最新：Webcam/JINE 按钮与密码框**：`GameUI.Window` 先识别 `App_Webcam`，只加入原生快捷键使用的 `AmeHead._button`（实际回调 `Nade()` 并递增 `NadeCount`），读“摸摸糖糖/ Pet Ame”；JINE/JINE2D 的 `_submit` 实际调用 `sendMessage(_inputField.text)`，是不同对象/动作，读“发送消息/ Send message”。此前源码已命名的印章、回复、ToBottom 保留。密码框继续由原生 `TMP_InputField` 处理真实按键；`TextEditFeedback`+`Navigator` 保存上一帧 text/anchor/focus/clipboard，逐帧播报输入/删除、光标位置、选区、全选、复制、剪切、粘贴。已核对 TMP 的 `InputType.Password` 分支会把 Ctrl+C/X 的剪贴板写为空串，现从上一选区恢复到 `GUIUtility.systemCopyBuffer`，空选区则保留旧剪贴板；粘贴仍由 TMP `Append(clipboard)` 执行。编辑中 F1 读完整键位。仍明文回显，复制/剪切会把文字留在系统剪贴板；未新增撤销/重做/自动清空，未做实体键盘、IME 或真实系统剪贴板往返实测。详见 `docs/modules/input-controls.md`。
 - **最新版：结局收集**：`EndingOmake` 专用 `EndingCollection`/`ChooseZip`，列30项（第N号 可开启/已开启），Enter 原按钮；打开 `_open` 时读组号、张数、原生图片标题和继续。未改存档。见 `docs/modules/ending-collection.md`；未实机。
-- **最新版：输入与题材页修订（2026-12-28 17:21）**：`GameUI.Window` 识别 `NetachipChooser`，按原生 `SelectableObjects` 顺序读取题材按钮；名称来自 `NetaChipAlpha.genre` 与 `label`，只列 `IsChoosable` 项；返回/开始沿用原按钮。纯策略 `Reader.TopicLabel` 合并可见类别与题材名（相同不重复）。登录框仍用原生 `TMP_InputField` 接管输入并保留原 PasswordField 文本，只在进入时提示“开始输入，按退出键结束”，退出时回报状态，`Item.Hint` 供 F1 给出专门帮助。未删任何旧功能，未做隐私屏蔽。详见 `docs/modules/input-controls.md`。
+- **输入与题材页修订（2026-12-28 17:21，12-29 继续扩展）**：`GameUI.Window` 识别 `NetachipChooser`，按原生 `SelectableObjects` 顺序读取题材按钮；名称来自 `NetaChipAlpha.genre` 与 `label`，只列 `IsChoosable` 项；返回/开始沿用原按钮。纯策略 `Reader.TopicLabel` 合并可见类别与题材名（相同不重复）。密码框的进入/退出回读保留，编辑反馈见上条；未删任何旧功能，未做隐私屏蔽。
 - **最新版：按新版 Framework 收敛播报（2026-12-28）**：`Focus.Describe` 仅返回当前项名称；`Reader.Add` 仅返回选项正文、`Reader.Dialog` 仅返回正文；`Navigator` 不再自动拼接 `ActionHint`、缺省不重复播 `Prompt` 以外长说明，`Speech.Ready` 简化为“读屏已就绪。按 F1 听操作说明。”。F1 帮助、F2/F3 主动查询、自动字幕、Prism 后端与游戏动作链未改。删除了 `ActionHint` 及 7 个旧辅助断言，替换为 7 个简洁输出断言，总检查数 99→98。只过静态/安装验证。详见项目内 `docs/modules/reader-voice.md`。
 
 以下为此前构建累计、仍保留在最新版代码中的能力与根因修复：
@@ -81,13 +83,13 @@ pwsh -NoProfile -File "$p\Build.ps1"
 
 **未验证/已知缺口**
 
-- 最新修订 `25890C5D…25929AD4` 尚无实机运行证据；其中本地化英/中切换、四段变身口述新文案的时点/音质、收集页30项状态与开箱后标题均待复测。`73ABEB3E…D076CC` 已被玩家深度游玩到 Day10，`90A6B006…B3D7E70` 后观察到游戏继续运行并写入新进度，但未有新的逐项听感反馈。
+- 最新修订 `5BA41474…6A4116CE` 尚无实机运行证据；Webcam“摸摸糖糖”是否替换原“按钮1”并实际触发摸头、JINE“发送消息”是否与它区分、真实键盘的光标/选区/全选/复制/剪切/粘贴播报与系统剪贴板往返、IME 组合均待复测。此前未完成的本/中切换、四段口述时点音质、收集页30项与开箱标题也仍待复测。`73ABEB3E…D076CC` 已被玩家深度游玩到 Day10，`90A6B006…B3D7E70` 后观察到游戏继续运行并写入新进度，但未有新的逐项听感反馈。
 - 尚未迁移新版 Framework 的其他架构约束：`Navigator.LateUpdate` 仍逐帧读输入/字幕并约每 0.2 秒扫描界面，Prism 失败仍有 3 秒重试；不是事件驱动、无轮询架构。只读记录在 `docs/modules/reader-voice.md`，不能声称全面合规。
 - 只有后端接受，没有真人听感/语速/打断验收；没有验证其他读屏器。
 - “通关”是坏结局 Crossing the line；没有通关30天好结局或全收集。`ChooseZip/BiosToLoad` 的专用适配已构建安装，但未实机复测。
-- `webcam` 摸头按钮仍是“按钮1”；房租邮件长正文不可逐条浏览；任务管理器四项只有名称，数值靠 F2；自由输入/3D JINE/其他小游戏未完整验收。
+- `webcam` 已改为专用“摸摸糖糖”映射但未实机；房租邮件长正文不可逐条浏览；任务管理器四项只有名称，数值靠 F2；JINE 自由输入控件本身未新增编辑专用适配、3D JINE/其他自由输入/小游戏未完整验收。
 - `Automation` 的 `SNAP/TREE`也不应作为普通用户功能宣传；环境变量不存在时保持惰性。
 
 ## 6. 证据与后续入口
 
-原始项目内有 `reports/runtime-e2e-ending-jine-20261228.md`、`reports/evidence-ending-jine-20261228/`（结局快照、accepted 语音日志、MainPanel树）。交付整合包是更早构建的归档，不含最新本地化/口述/收集改动。接手后先读 `docs/task-ledger.md` 与相关模块；下一步玩家实机复测三模块，之后处理事件驱动迁移、webcam/邮件正文与实体键盘登录回归。
+原始项目内有 `reports/runtime-e2e-ending-jine-20261228.md`、`reports/evidence-ending-jine-20261228/`（结局快照、accepted 语音日志、MainPanel树）。已外发的 `WindoseReader_AI-Test_20261228-r2` 与 `WindoseReader_Source_AI-Test_20261229` 是本次输入修订前的归档/源码，不含 `TextEditing.cs` 与 Webcam/JINE 最新修改；本轮未重新打包或外发。接手后先读 `docs/task-ledger.md` 与相关模块；下一步玩家实机复测 Webcam/JINE 与密码编辑，再回归本地化、口述、收集三模块，之后处理事件驱动迁移、邮件正文等。
