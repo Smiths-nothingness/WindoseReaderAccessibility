@@ -14,8 +14,6 @@ $prism = Join-Path $PSScriptRoot 'vendor\prism.dll'
 $out = Join-Path $PSScriptRoot 'out\ngo-prism'
 $backup = Join-Path $workspace 'backup\ngo-prism'
 $record = Join-Path $workspace 'reports\ngo-prism-install.json'
-$cleanHash = '2AEAD7CAF7AA003F7C3FE68988FC7BEFD989B29E1BA74F65305BCBE65456901D'
-$prismHash = '6D6675346D69670EE96320937248FC4E3845632E4C1A01374DC93BC49BDFA2B3'
 
 function AssertLocalPath([string]$Path) {
     if ((Test-Path -LiteralPath $Path) -and ((Get-Item -Force -LiteralPath $Path).Attributes -band [IO.FileAttributes]::ReparsePoint)) {

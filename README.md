@@ -26,14 +26,14 @@
 >
 > - **游戏名与商店资料**：2026 年 12 月 29 日核对 Steam 商店页，确认开发者、发行商、发售日期、商店特性与支持语言。
 > - **引擎与运行环境**：来自本机游戏程序集与构建验证（`Windose_Data/Managed/Assembly-CSharp.dll` 与 Unity 托管模块）。
-> - **兼容性**：上述资料是商店信息，不是版本兼容证明。构建与安装只接受匹配版本的游戏程序集，见 `work/windose-reader/Target.ps1`。
+> - **兼容性**：上述资料是商店信息，不是版本兼容证明。构建与安装需要匹配版本的游戏程序集，见 `work/windose-reader/Target.ps1`。
 
 > ## ⚠️ 郑重警告（请务必阅读）
 >
 > - 本项目是 **AI 辅助生成**的**非官方**第三方读屏补丁，**非正式发行版**。
 > - **请务必支持正版：本辅助仅面向已合法取得《主播女孩重度依赖》的玩家。** 请勿传播游戏副本。
 > - 本项目**不保证可用、不保证稳定**。安装前请备份重要数据，并保留 `backups` 目录与恢复收据。
-> - 构建与安装会核对游戏程序集和 `prism.dll` 是否匹配；提示不符时请停下，不要强行覆盖。
+> - 构建与安装前请确认游戏版本与 `prism.dll` 匹配；出现异常时请停下，不要强行覆盖。
 > - 本仓库的源码树是**源码快照，不含任何二进制**；`prism.dll` 需自备，没有它无法编译或发声。
 > - 快进会跳过尚未听过的对白；读屏依赖 NVDA，没有真人听感验收。
 
@@ -132,7 +132,7 @@ pwsh -NoProfile -File "$p\Build.ps1"
 pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 ```
 
-`Build.ps1` 会校验游戏程序集、`prism.dll` 与 6 个对话框注入目标，调用 .NET Framework 4.0 x64 `csc.exe`（`/optimize+`，Release 优化构建）编译 `WindoseReader.dll`、`ReaderTests.exe`、`Preview.exe`，先跑断言，再由 `Preview.exe` 做离线引用检查并生成 `out\ngo-prism\Assembly-CSharp.dll.preview` 与 `build.json`。**不会安装或启动游戏，也不会改动游戏目录。**
+`Build.ps1` 会检查 `prism.dll` 与 6 个对话框注入目标，调用 .NET Framework 4.0 x64 `csc.exe`（`/optimize+`，Release 优化构建）编译 `WindoseReader.dll`、`ReaderTests.exe`、`Preview.exe`，先跑断言，再由 `Preview.exe` 做离线引用检查并生成 `out\ngo-prism\Assembly-CSharp.dll.preview` 与 `build.json`。**不会安装或启动游戏，也不会改动游戏目录。**
 
 ### 目录结构
 
@@ -147,7 +147,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
    ├─ HANDOFF.md                交付状态、文件职责与验证边界
    ├─ Build.ps1                 严格构建入口
    ├─ Deploy.ps1                预检、备份、安装、验证与回滚
-   ├─ Target.ps1                目标路径与版本校验
+   ├─ Target.ps1                目标路径与项目常量
    ├─ Prism.cs                  prism.dll 的进程内读屏后端绑定
    ├─ Loc.cs                    模组自有提示的本地化资源表
    ├─ Reader.cs                 富文本清理、摘要、去重与字幕缓冲
@@ -173,7 +173,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 - **编辑反馈**：`TextEditing.cs` 保存上一帧文本/选区/剪贴板，为光标、选区、全选、复制、剪切、粘贴与输入/删除生成中英文提示，并恢复被 TMP Password 分支清空的剪贴板。
 - **反射适配**：`GameUI.cs` 适配 Webcam（仅 `AmeHead._button` 读「摸摸糖糖」）、JINE（`_submit` 读「发送消息」）、题材、登录、通知、奖励、结局屏、结局收集与 `BankAnimation` 状态。
 - **口述状态机**：`TransformationDescription.cs` 按真实秒数、亮/暗变体与复位管理一次投递。
-- **构建与验证**：`Build.ps1` 调 `csc`、`ReaderTests`、`Preview`；`Deploy.ps1` 负责备份、校验、事务和回滚。
+- **构建与验证**：`Build.ps1` 调 `csc`、`ReaderTests`、`Preview`；`Deploy.ps1` 负责备份、安装、回滚与运行状态核对。
 
 ### 几条踩过的坑（改之前请先读）
 
@@ -183,7 +183,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 - **`ChipGetCover` 是独立覆盖层**，`isChipGetting=True` 会挡住时间推进；`EndingBlue(Clone)` 也不是 Window，都要单独建面板。
 - **TMP 密码框的 Ctrl+C / Ctrl+X 会把系统剪贴板写空**（`InputType.Password` 分支），要在下一帧从上一选区恢复 `GUIUtility.systemCopyBuffer`，空选区则保留旧剪贴板。
 - **Webcam 的 `AmeHead._button` 与 JINE 的 `_submit` 是两个不同对象/动作**：前者调 `Nade()` 并递增 `NadeCount`，后者调 `sendMessage(_inputField.text)`；不要合并命名。新增编辑反馈用到 `UnityEngine.IMGUIModule`，`Preview.exe` 已解析该引用。
-- **不要直接替换游戏 DLL 或存档**；`Deploy.ps1` 负责备份与回滚，`Target.ps1` 固定版本与校验。
+- **不要直接替换游戏 DLL 或存档**；`Deploy.ps1` 负责备份与回滚，`Target.ps1` 固定项目路径。
 
 ---
 
@@ -207,7 +207,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 - 构建与安装会生成 `out/`、`backup/`、`reports/` 等本地文件；不要把 `backups`、游戏目录、存档、截图或含对白的日志上传到仓库或问题附件。
 - `prism.dll` 是第三方桥接件，未随仓库分发；其再分发条件请以原授权材料为准。
 - **再次请求：请购买正版。**
-- `SOURCE_PACKAGE.md` 与 `work/windose-reader/HANDOFF.md` 为与原始快照保持逐字节一致而保留原文，其中「内部测试源码」「请勿公开」等字样是交付当时的语境；本仓库公开后，授权与使用条件以本 README 与 [LICENSE](LICENSE) 为准。
+- `SOURCE_PACKAGE.md` 与 `work/windose-reader/HANDOFF.md` 为保留原始快照原文未改，其中「内部测试源码」「请勿公开」及旧哈希校验描述是交付当时的语境；本仓库公开后，授权与使用条件以本 README 与 [LICENSE](LICENSE) 为准。构建与部署脚本已不再做哈希校验，`SHA256SUMS.txt` 已移除。
 
 ---
 
