@@ -1,6 +1,6 @@
 # WindoseReader
 
-**状态：进行中**（Release 构建已通过严格构建与离线验证；Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
+**状态：进行中**（已发布 [Release v2026.12.29](../../releases/tag/v2026.12.29)：源码归档与编译好的 `WindoseReader.dll`；Release 构建已通过严格构建与离线验证，Webcam/JINE、密码编辑、本地化、结局收集与开播前口述待玩家实机复测）。
 
 本仓库是**专门针对 Steam 游戏《主播女孩重度依赖》（NEEDY GIRL OVERDOSE，AppID 1451940）** 的屏幕阅读器辅助补丁 —— 一个 Unity（Mono）游戏的进程内读屏模组：构建时用 Mono.Cecil 改写 `Assembly-CSharp.dll` 的 6 个对话框注入点，安装 `WindoseReader.dll` 与 `prism.dll`，通过 Prism 让 NVDA 朗读当前菜单、设置、对白和选项。
 
@@ -34,7 +34,7 @@
 > - **请务必支持正版：本辅助仅面向已合法取得《主播女孩重度依赖》的玩家。** 请勿传播游戏副本。
 > - 本项目**不保证可用、不保证稳定**。安装前请备份重要数据，并保留 `backups` 目录与恢复收据。
 > - 构建与安装前请确认游戏版本与 `prism.dll` 匹配；出现异常时请停下，不要强行覆盖。
-> - 本仓库的源码树是**源码快照，不含任何二进制**；`prism.dll` 需自备，没有它无法编译或发声。
+> - 本仓库源码树不含任何二进制，[Release](../../releases) 附件只提供编译好的 `WindoseReader.dll`；`prism.dll` 需自备，没有它无法编译或发声。
 > - 快进会跳过尚未听过的对白；读屏依赖 NVDA，没有真人听感验收。
 
 ---
@@ -60,7 +60,7 @@
 
 ## 安装（仅限正版玩家）
 
-本仓库源码树是源码快照，**不含可直接安装的玩家包，也不含任何二进制**；需要按下面的前提自行构建。
+本仓库源码树不含任何二进制；[Releases](../../releases) 提供源码归档与编译好的 `WindoseReader.dll`（不含 `prism.dll` 与游戏程序集），安装仍需按下面的前提自备依赖并执行 `Deploy.ps1`。
 
 前提：
 
@@ -203,7 +203,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 ## 合规说明
 
 **《主播女孩重度依赖》的游戏程序、美术、音乐、文字与其他内容归相应权利人所有。**
-本仓库只包含模组自有源码、构建/部署脚本与文档，不含游戏程序集、反编译产物、`prism.dll`、构建产物、日志、存档或个人配置。
+本仓库只包含模组自有源码、构建/部署脚本与文档，不含游戏程序集、反编译产物、`prism.dll`、日志、存档或个人配置；Release 附件另附编译好的自有 `WindoseReader.dll`。
 
 - 构建与安装会生成 `out/`、`backup/`、`reports/` 等本地文件；不要把 `backups`、游戏目录、存档、截图或含对白的日志上传到仓库或问题附件。
 - `prism.dll` 是第三方桥接件，未随仓库分发；其再分发条件请以原授权材料为准。
@@ -224,7 +224,7 @@ pwsh -NoProfile -File .\work\windose-reader\Build.ps1
 
 ### 发布包里的第三方组件
 
-本仓库不包含第三方二进制；游戏与 Unity 运行时由玩家的游戏安装提供；NVDA 与 PowerShell 7 由玩家自行准备。
+本仓库与 Release 附件不包含第三方二进制：Release 只附带源码归档与编译好的 `WindoseReader.dll`（自有代码，0BSD）；游戏与 Unity 运行时由玩家的游戏安装提供；NVDA 与 PowerShell 7 由玩家自行准备。
 
 ### 一条容易记反的事
 
